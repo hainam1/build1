@@ -503,6 +503,282 @@
       align-items: center;
       justify-content: space-between;
     }
+    .storage-sub-nav {
+      display: flex;
+      background: var(--surface-aside);
+      padding: 4px;
+      border-radius: 16px;
+      border: 2px solid var(--ink-coffee);
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+    .storage-sub-tab-btn {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-family: var(--font-cute);
+      font-weight: 800;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .storage-sub-tab-btn.active {
+      background: var(--surface);
+      color: var(--ink-coffee);
+      border: 2px solid var(--ink-coffee);
+      box-shadow: 0 3px 0 var(--ink-coffee);
+    }
+    .album-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .album-card-box {
+      background: var(--surface);
+      border: 2.5px solid var(--ink-coffee);
+      border-bottom-width: 5px;
+      border-radius: 20px;
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+      box-shadow: 0 4px 0 var(--line);
+    }
+    .album-card-box:hover {
+      transform: translateY(-2px);
+    }
+    .album-card-box:active {
+      transform: translateY(2px);
+      border-bottom-width: 2.5px;
+      box-shadow: none;
+    }
+    .album-card-box.selected {
+      border-color: var(--yuzu-orange);
+      background: var(--creamy-yuzu);
+      box-shadow: 0 4px 12px rgba(255, 200, 0, 0.15);
+    }
+    .album-card-box .checkbox-indicator {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-coffee);
+      background: var(--surface);
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-coffee);
+    }
+    .album-card-box.selected .checkbox-indicator {
+      background: var(--yuzu-orange);
+      display: flex;
+    }
+    .album-card-box .star-badge-toggle {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 20px;
+      z-index: 5;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+      line-height: 1;
+    }
+    .album-card-box .star-badge-toggle.outline {
+      color: #FFFFFF;
+      text-shadow: 
+        -1.5px -1.5px 0 #000, 
+         1.5px -1.5px 0 #000, 
+        -1.5px  1.5px 0 #000, 
+         1.5px  1.5px 0 #000,
+         0px    2px 4px rgba(0,0,0,0.3);
+      opacity: 0.9;
+    }
+    .album-card-box .star-badge-toggle.outline:hover {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+    .album-card-box .star-badge-toggle.favorite {
+      opacity: 1;
+      filter: drop-shadow(0 2px 4px rgba(255, 200, 0, 0.6));
+      animation: pulseStar 1.5s infinite ease-in-out alternate;
+    }
+    .album-card-box .star-badge-toggle.favorite:hover {
+      transform: scale(1.3) rotate(15deg);
+    }
+    .mini-photo-trash-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFE6E6;
+      border: 1.5px solid var(--duo-red);
+      color: var(--duo-red);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 6;
+      box-shadow: 0 2px 4px rgba(235, 77, 75, 0.25);
+      transition: all 0.15s ease;
+    }
+    .mini-photo-trash-btn:hover {
+      background: var(--duo-red);
+      color: white;
+      transform: scale(1.15);
+    }
+    .date-picker-layout {
+      display: flex;
+      gap: 12px;
+    }
+    .date-quick-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 110px;
+      border-right: 2px dashed var(--line);
+      padding-right: 10px;
+      flex-shrink: 0;
+    }
+    .quick-choice-btn {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-family: var(--font-body);
+      font-weight: 800;
+      border-radius: 10px;
+      border: 1.5px solid var(--ink-coffee);
+      background: var(--surface);
+      color: var(--ink-coffee);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .quick-choice-btn:hover {
+      background: var(--surface-aside);
+    }
+    .quick-choice-btn.active {
+      background: var(--duo-orange);
+      color: white;
+      border-color: var(--ink-coffee);
+      box-shadow: 0 2px 0 var(--duo-orange-shadow);
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .calendar-header-day {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 2px 0;
+    }
+    .calendar-day-btn {
+      padding: 5px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink-coffee);
+      transition: all 0.1s ease;
+    }
+    .calendar-day-btn:hover {
+      background: var(--creamy-yuzu);
+    }
+    .calendar-day-btn.selected {
+      background: var(--duo-green) !important;
+      color: white !important;
+      font-weight: 800;
+      border-color: var(--ink-coffee);
+      box-shadow: 0 2px 0 var(--duo-green-shadow);
+    }
+    .calendar-day-btn.today {
+      border-color: var(--duo-orange);
+      font-weight: 800;
+    }
+    .album-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--creamy-yuzu);
+      border: 2px solid var(--ink-coffee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 0 var(--ink-coffee);
+    }
+    .album-card-title {
+      font-family: var(--font-cute);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-coffee);
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+    .album-card-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .emoji-opt-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .emoji-opt-btn.active {
+      border-color: var(--ink-coffee);
+      background: var(--creamy-yuzu);
+      box-shadow: 0 3px 0 var(--ink-coffee);
+      transform: scale(1.08);
+    }
+    .modal-album-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 2px solid var(--ink-coffee);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .modal-album-item:hover {
+      background: var(--creamy-yuzu);
+    }
     .album-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2339,80 +2615,90 @@
       <!-- ================== TAB 2: STORAGE (ALBUM) ================== -->
       <div class="screen-view hidden" id="view-storage">
         <div class="storage-header">
-          <div class="card-title">Photo Notebook Album 📔</div>
+          <div class="card-title">Thư Viện Ảnh 📔</div>
           <button class="btn-cute secondary" id="btnToggleBatch" style="padding: 5px 12px; font-size: 12px; border-radius: 12px;">
-            Chọn nhiều
+            Chọn tất cả
           </button>
         </div>
 
-        
+        <!-- Sub Navigation Bar (Ảnh, Album, Ảnh đã xóa) -->
+        <div class="storage-sub-nav">
+          <button class="storage-sub-tab-btn active" id="btnStorageTabPhotos" onclick="switchStorageSubtab('photos')">
+            <span>🖼️ Ảnh</span>
+          </button>
+          <button class="storage-sub-tab-btn" id="btnStorageTabAlbums" onclick="switchStorageSubtab('albums')">
+            <span>📁 Album</span>
+          </button>
+          <button class="storage-sub-tab-btn" id="btnStorageTabTrash" onclick="switchStorageSubtab('trash')">
+            <span>🗑️ Ảnh đã xóa</span>
+          </button>
+        </div>
 
-        <!-- Container 1: Personal Photos -->
-        <div id="containerAlbumPersonal">
-          
-
-        <div class="album-grid">
-          
-          <div class="album-item" data-photo="1">
-            <div>
-              <div class="checkbox-indicator">✓</div>
-              <div class="recent-note-img" style="height: 120px;">💻</div>
-              <h4 style="font-size: 13px; font-weight:700; margin-top:6px; color:var(--ink-coffee)">Study Desk Setup</h4>
-              <div class="album-chips">
-                <span class="preview-chip">Desk Lamp</span>
-                <span class="preview-chip">Bulb</span>
-                <span class="preview-chip">Switch</span>
-              </div>
-            </div>
-            <div class="album-item-tag">🏷️ 3 từ vựng</div>
+        <!-- SUBVIEW 1: ALL PHOTOS -->
+        <div id="storageSubviewPhotos">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:12px; font-weight:800; color:var(--muted);" id="photoCountTitle">Tất cả ảnh</span>
+            <button class="btn-cute secondary" id="btnOpenDatePicker" style="padding:4px 10px; font-size:11.5px; border-radius:10px; display:flex; align-items:center; gap:4px;" onclick="openDatePickerModal()">
+              <span>📅</span> <span id="currentDateFilterLabel">Lọc ngày</span>
+            </button>
           </div>
 
-          <div class="album-item" data-photo="2">
-            <div>
-              <div class="checkbox-indicator">✓</div>
-              <div class="recent-note-img" style="height: 120px;">☕</div>
-              <h4 style="font-size: 13px; font-weight:700; margin-top:6px; color:var(--ink-coffee)">Coffee shop Mug</h4>
-              <div class="album-chips">
-                <span class="preview-chip">Coffee Mug</span>
-                <span class="preview-chip">Hot Steam</span>
-                <span class="preview-chip">Handle</span>
-              </div>
-            </div>
-            <div class="album-item-tag">🏷️ 3 từ vựng</div>
+          <!-- Active Filter Badge Banner -->
+          <div id="dateFilterActiveBanner" style="display:none; background:var(--creamy-yuzu); border:1.5px solid var(--duo-orange); border-radius:12px; padding:6px 12px; margin-bottom:10px; align-items:center; justify-content:space-between;">
+            <span style="font-size:12px; font-weight:800; color:var(--ink-coffee);" id="activeDateFilterText">📅 Đang lọc: Hôm nay</span>
+            <button onclick="clearDateFilter()" style="background:none; border:none; color:var(--duo-red); font-size:12px; font-weight:800; cursor:pointer;">✕ Hủy lọc</button>
           </div>
 
-          <div class="album-item" data-photo="3">
-            <div>
-              <div class="checkbox-indicator">✓</div>
-              <div class="recent-note-img" style="height: 120px;">🌲</div>
-              <h4 style="font-size: 13px; font-weight:700; margin-top:6px; color:var(--ink-coffee)">Green park tree</h4>
-              <div class="album-chips">
-                <span class="preview-chip">Tree</span>
-                <span class="preview-chip">Leaf</span>
-                <span class="preview-chip">Grass</span>
-              </div>
-            </div>
-            <div class="album-item-tag">🏷️ 3 từ vựng</div>
-          </div>
-
-          <div class="album-item" data-photo="4">
-            <div>
-              <div class="checkbox-indicator">✓</div>
-              <div class="recent-note-img" style="height: 120px;">👜</div>
-              <h4 style="font-size: 13px; font-weight:700; margin-top:6px; color:var(--ink-coffee)">My backpack item</h4>
-              <div class="album-chips">
-                <span class="preview-chip">Backpack</span>
-                <span class="preview-chip">Zipper</span>
-                <span class="preview-chip">Strap</span>
-              </div>
-            </div>
-            <div class="album-item-tag">🏷️ 3 từ vựng</div>
+          <div class="album-grid" id="mainPhotosGrid">
+            <!-- Dynamic Photos Rendered Here -->
           </div>
         </div>
-      </div>
 
-        
-              
+        <!-- SUBVIEW 4: DELETED PHOTOS (TRASH) -->
+        <div id="storageSubviewTrash" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:12px; font-weight:800; color:var(--muted);" id="trashPhotoCountTitle">Ảnh đã xóa (0)</span>
+            <button class="btn-cute secondary" style="padding:4px 10px; font-size:11.5px; border-radius:10px; display:flex; align-items:center; gap:4px;" onclick="openDatePickerModal()">
+              <span>📅</span> <span id="trashDateFilterLabel">Lọc ngày</span>
+            </button>
+          </div>
+
+          <div class="album-grid" id="trashPhotosGrid">
+            <!-- Dynamic Deleted Photos Rendered Here -->
+          </div>
+        </div>
+
+        <!-- SUBVIEW 2: ALBUMS LIST -->
+        <div id="storageSubviewAlbums" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:12px; font-weight:800; color:var(--muted);">Danh sách Album của bạn</span>
+            <button class="btn-cute orange" style="padding:5px 12px; font-size:12px; border-radius:12px;" onclick="openCreateAlbumModal()">
+              + Tạo Album mới
+            </button>
+          </div>
+
+          <div class="album-cards-grid" id="mainAlbumsGrid">
+            <!-- Dynamic Albums Rendered Here -->
+          </div>
+        </div>
+
+        <!-- SUBVIEW 3: ALBUM DETAIL -->
+        <div id="storageSubviewAlbumDetail" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <button class="btn-cute secondary" style="padding:4px 10px; font-size:12px; border-radius:10px;" onclick="switchStorageSubtab('albums')">
+              ← Tất cả Album
+            </button>
+            <div style="font-family:var(--font-cute); font-size:15px; font-weight:800; color:var(--ink-coffee);" id="albumDetailTitle">Tên Album</div>
+            <button class="btn-cute orange" style="padding:4px 10px; font-size:12px; border-radius:10px;" onclick="openAddPhotosToCurrentAlbumModal()">
+              + Thêm ảnh
+            </button>
+          </div>
+          
+          <div class="album-grid" id="albumDetailPhotosGrid">
+            <!-- Photos inside this album rendered here -->
+          </div>
+        </div>
+
       </div>
 
 
@@ -2969,9 +3255,21 @@
     </div>
 
     <!-- --- Floating bottom selection drawer --- -->
-    <div class="selection-drawer" id="selectionDrawer" style="background:transparent; border-top:none; box-shadow:none; justify-content:center; padding: 12px 24px; pointer-events:none;">
-      <button class="btn-cute primary" id="btnBatchExtract" style="width: 100%; font-size:13.5px; border-radius:16px; padding: 12px 20px; pointer-events:auto;">
-        VIEW VOCABULARY (<span id="selectedCountText">0</span> Selected) 📖
+    <div class="selection-drawer" id="selectionDrawer" style="background:transparent; border-top:none; box-shadow:none; justify-content:center; gap:8px; padding: 12px 16px; pointer-events:none;">
+      <button class="btn-cute primary" id="btnBatchExtract" style="flex:1; font-size:12.5px; border-radius:16px; padding: 10px 12px; pointer-events:auto;">
+        📖 Xem từ vựng (<span id="selectedCountText">0</span>)
+      </button>
+      <button class="btn-cute orange" id="btnAddToAlbum" style="flex:1; font-size:12.5px; border-radius:16px; padding: 10px 12px; pointer-events:auto;" onclick="openSelectAlbumModal()">
+        📁 Thêm vào Album
+      </button>
+      <button class="btn-cute secondary" id="btnDeleteAlbums" style="display:none; flex:1; font-size:12.5px; border-radius:16px; padding: 10px 12px; pointer-events:auto; color:var(--duo-red); border-color:var(--ink-coffee); box-shadow:0 3px 0 #C23333; background:var(--surface);" onclick="deleteSelectedAlbums()">
+        🗑️ Xóa Album
+      </button>
+      <button class="btn-cute primary" id="btnRestorePhotos" style="display:none; flex:1; font-size:12.5px; border-radius:16px; padding: 10px 12px; pointer-events:auto; background:var(--duo-green); box-shadow:0 3px 0 var(--duo-green-shadow);" onclick="restoreSelectedPhotosFromTrash()">
+        ♻️ Khôi phục
+      </button>
+      <button class="btn-cute secondary" id="btnPermanentlyDelete" style="display:none; flex:1; font-size:12.5px; border-radius:16px; padding: 10px 12px; pointer-events:auto; background:var(--duo-red); color:white; border-color:var(--ink-coffee); box-shadow:0 3px 0 #C23333;" onclick="permanentlyDeleteSelectedPhotos()">
+        🔥 Xóa vĩnh viễn
       </button>
     </div>
 
@@ -5492,6 +5790,12 @@
         renderShopItems();
       }
 
+      if (viewId === 'storage') {
+        if (typeof switchStorageSubtab === 'function') {
+          switchStorageSubtab('photos');
+        }
+      }
+
       // Close selections when switching tabs
       if (viewId !== 'storage') {
         if (typeof clearSelections === 'function') clearSelections();
@@ -5635,86 +5939,930 @@
       });
     });
 
-    // --- GALLERY MULTI-SELECTION SYSTEM ---
+    // --- PHOTO & ALBUM DATA ENGINE ---
+    const PHOTOS_DATABASE = [
+      { id: "1", title: "Study Desk Setup", emoji: "💻", chips: ["Desk Lamp", "Bulb", "Switch"], vocabCount: 3, albumIds: ["album-1"], date: "2026-07-25", isDeleted: false },
+      { id: "2", title: "Coffee shop Mug", emoji: "☕", chips: ["Coffee Mug", "Hot Steam", "Handle"], vocabCount: 3, albumIds: ["album-2"], date: "2026-07-25", isDeleted: false },
+      { id: "3", title: "Green park tree", emoji: "🌲", chips: ["Tree", "Leaf", "Grass"], vocabCount: 3, albumIds: ["album-3"], date: "2026-07-24", isDeleted: false },
+      { id: "4", title: "My backpack item", emoji: "👜", chips: ["Backpack", "Zipper", "Strap"], vocabCount: 3, albumIds: ["album-1"], date: "2026-07-20", isDeleted: false }
+    ];
+
+    const ALBUMS_DATABASE = [
+      { id: "album-1", name: "Góc học tập", icon: "📚", isFavorite: true, createdAt: 1700000001000 },
+      { id: "album-2", name: "Cà phê & Chill", icon: "☕", isFavorite: false, createdAt: 1700000002000 },
+      { id: "album-3", name: "Thiên nhiên", icon: "🌲", isFavorite: false, createdAt: 1700000003000 }
+    ];
+
+    let selectedAlbums = new Set();
+    let currentStorageSubtab = 'photos';
+    let isAlbumSelectionMode = false;
+    let currentSelectedEmoji = "📁";
+    let activeAlbumDetailId = null;
+
+    // --- DATE PICKER FILTER ENGINE ---
+    let activeDateFilterPreset = 'all'; // 'all', 'today', 'yesterday', 'last7', 'last30', 'custom'
+    let selectedCustomDate = '2026-07-25';
+    let calendarCurrentYear = 2026;
+    let calendarCurrentMonth = 6; // 0-indexed (6 = July)
+
+    function openDatePickerModal() {
+      renderCalendarDays();
+      const modal = document.getElementById('modalDatePicker');
+      if (modal) modal.classList.add('open');
+    }
+    window.openDatePickerModal = openDatePickerModal;
+
+    function selectDatePreset(preset) {
+      activeDateFilterPreset = preset;
+      document.querySelectorAll('.quick-choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === preset);
+      });
+
+      if (preset === 'today') selectedCustomDate = "2026-07-25";
+      else if (preset === 'yesterday') selectedCustomDate = "2026-07-24";
+      
+      applyDateFilter();
+      if (preset !== 'custom') {
+        closeModal('modalDatePicker');
+      }
+    }
+    window.selectDatePreset = selectDatePreset;
+
+    function applyCustomDateSelection() {
+      activeDateFilterPreset = 'custom';
+      document.querySelectorAll('.quick-choice-btn').forEach(btn => btn.classList.remove('active'));
+      applyDateFilter();
+      closeModal('modalDatePicker');
+    }
+    window.applyCustomDateSelection = applyCustomDateSelection;
+
+    function clearDateFilter() {
+      activeDateFilterPreset = 'all';
+      document.querySelectorAll('.quick-choice-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === 'all');
+      });
+      applyDateFilter();
+    }
+    window.clearDateFilter = clearDateFilter;
+
+    function applyDateFilter() {
+      const banner = document.getElementById('dateFilterActiveBanner');
+      const textEl = document.getElementById('activeDateFilterText');
+      const labelEl = document.getElementById('currentDateFilterLabel');
+      const trashLabelEl = document.getElementById('trashDateFilterLabel');
+
+      if (activeDateFilterPreset === 'all') {
+        if (banner) banner.style.display = 'none';
+        if (labelEl) labelEl.textContent = 'Lọc ngày';
+        if (trashLabelEl) trashLabelEl.textContent = 'Lọc ngày';
+      } else {
+        if (banner) banner.style.display = 'flex';
+        let labelText = 'Lọc ngày';
+        if (activeDateFilterPreset === 'today') labelText = 'Hôm nay';
+        else if (activeDateFilterPreset === 'yesterday') labelText = 'Hôm qua';
+        else if (activeDateFilterPreset === 'last7') labelText = '7 ngày qua';
+        else if (activeDateFilterPreset === 'last30') labelText = '1 tháng qua';
+        else if (activeDateFilterPreset === 'custom') labelText = selectedCustomDate;
+
+        if (textEl) textEl.textContent = `📅 Đang lọc: ${labelText}`;
+        if (labelEl) labelEl.textContent = labelText;
+        if (trashLabelEl) trashLabelEl.textContent = labelText;
+      }
+
+      if (currentStorageSubtab === 'trash') {
+        renderTrashGrid();
+      } else {
+        renderPhotosGrid();
+      }
+    }
+
+    function getFilteredPhotos(forTrash = false) {
+      const today = new Date('2026-07-25T00:00:00');
+      let baseList = PHOTOS_DATABASE.filter(p => forTrash ? !!p.isDeleted : !p.isDeleted);
+      
+      if (activeDateFilterPreset === 'all') {
+        return baseList;
+      } else if (activeDateFilterPreset === 'today') {
+        return baseList.filter(p => p.date === '2026-07-25');
+      } else if (activeDateFilterPreset === 'yesterday') {
+        return baseList.filter(p => p.date === '2026-07-24');
+      } else if (activeDateFilterPreset === 'last7') {
+        const minDate = new Date(today);
+        minDate.setDate(minDate.getDate() - 7);
+        return baseList.filter(p => new Date(p.date) >= minDate);
+      } else if (activeDateFilterPreset === 'last30') {
+        const minDate = new Date(today);
+        minDate.setDate(minDate.getDate() - 30);
+        return baseList.filter(p => new Date(p.date) >= minDate);
+      } else if (activeDateFilterPreset === 'custom') {
+        return baseList.filter(p => p.date === selectedCustomDate);
+      }
+      return baseList;
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarCurrentMonth += delta;
+      if (calendarCurrentMonth > 11) {
+        calendarCurrentMonth = 0;
+        calendarCurrentYear++;
+      } else if (calendarCurrentMonth < 0) {
+        calendarCurrentMonth = 11;
+        calendarCurrentYear--;
+      }
+      renderCalendarDays();
+    }
+    window.changeCalendarMonth = changeCalendarMonth;
+
+    function renderCalendarDays() {
+      const container = document.getElementById('calendarDaysGrid');
+      const label = document.getElementById('calendarMonthLabel');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const monthNames = ["Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6", "Tháng 7", "Tháng 8", "Tháng 9", "Tháng 10", "Tháng 11", "Tháng 12"];
+      if (label) label.textContent = `${monthNames[calendarCurrentMonth]}, ${calendarCurrentYear}`;
+
+      const firstDay = new Date(calendarCurrentYear, calendarCurrentMonth, 1).getDay();
+      const offset = (firstDay === 0) ? 6 : firstDay - 1; // Mon start
+      const daysInMonth = new Date(calendarCurrentYear, calendarCurrentMonth + 1, 0).getDate();
+
+      for (let i = 0; i < offset; i++) {
+        const emptyCell = document.createElement('div');
+        container.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayBtn = document.createElement('button');
+        dayBtn.className = 'calendar-day-btn';
+        dayBtn.textContent = day;
+        
+        const mStr = String(calendarCurrentMonth + 1).padStart(2, '0');
+        const dStr = String(day).padStart(2, '0');
+        const fullDateStr = `${calendarCurrentYear}-${mStr}-${dStr}`;
+
+        if (fullDateStr === "2026-07-25") dayBtn.classList.add('today');
+        if (fullDateStr === selectedCustomDate && activeDateFilterPreset === 'custom') {
+          dayBtn.classList.add('selected');
+        }
+
+        dayBtn.addEventListener('click', () => {
+          selectedCustomDate = fullDateStr;
+          activeDateFilterPreset = 'custom';
+          document.querySelectorAll('.calendar-day-btn').forEach(b => b.classList.remove('selected'));
+          dayBtn.classList.add('selected');
+        });
+
+        container.appendChild(dayBtn);
+      }
+    }
+
+    // --- RENDER FUNCTIONS FOR STORAGE ---
+    function deleteSinglePhotoToTrash(photoId) {
+      const photo = PHOTOS_DATABASE.find(p => p.id === photoId);
+      if (photo) {
+        photo.isDeleted = true;
+        alert(`Đã chuyển ảnh "${photo.title}" vào "Ảnh đã xóa" 🗑️`);
+        if (selectedPhotos.has(photoId)) selectedPhotos.delete(photoId);
+        renderPhotosGrid();
+        updateStorageDrawerUI();
+      }
+    }
+    window.deleteSinglePhotoToTrash = deleteSinglePhotoToTrash;
+
+    function renderPhotosGrid() {
+      const container = document.getElementById('mainPhotosGrid');
+      const photoCountTitle = document.getElementById('photoCountTitle');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const photosToDisplay = getFilteredPhotos();
+      if (photoCountTitle) {
+        photoCountTitle.textContent = `Tất cả ảnh (${photosToDisplay.length})`;
+      }
+
+      if (photosToDisplay.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:30px 10px; color:var(--muted); font-size:13px;">Chưa có ảnh nào được chụp vào ngày này 🐾</div>`;
+        return;
+      }
+
+      photosToDisplay.forEach(photo => {
+        const item = document.createElement('div');
+        item.className = `album-item ${selectedPhotos.has(photo.id) ? 'selected' : ''}`;
+        item.dataset.photo = photo.id;
+        item.style.position = 'relative';
+        
+        const chipsHtml = photo.chips.map(chip => `<span class="preview-chip">${chip}</span>`).join('');
+        
+        item.innerHTML = `
+          <div>
+            <div class="checkbox-indicator">✓</div>
+            <div class="recent-note-img" style="height: 120px;">${photo.emoji}</div>
+            <h4 style="font-size: 13px; font-weight:700; margin-top:6px; color:var(--ink-coffee)">${photo.title}</h4>
+            <div class="album-chips">
+              ${chipsHtml}
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+            <span class="album-item-tag">🏷️ ${photo.vocabCount} từ</span>
+          </div>
+          <button class="mini-photo-trash-btn" onclick="event.stopPropagation(); deleteSinglePhotoToTrash('${photo.id}')" title="Xóa ảnh vào Thùng rác">🗑️</button>
+        `;
+
+        item.addEventListener('click', () => togglePhotoSelection(photo.id, item));
+        container.appendChild(item);
+      });
+    }
+
+    function getSortedAlbums() {
+      return [...ALBUMS_DATABASE].sort((a, b) => {
+        // 1. Favorite albums pinned to the top
+        if (a.isFavorite && !b.isFavorite) return -1;
+        if (!a.isFavorite && b.isFavorite) return 1;
+        
+        // 2. Non-favorites sorted by created time (newest created first)
+        const timeA = a.createdAt || 0;
+        const timeB = b.createdAt || 0;
+        return timeB - timeA;
+      });
+    }
+
+    function toggleAlbumFavoriteDirect(albumId, event) {
+      if (event) event.stopPropagation();
+      const album = ALBUMS_DATABASE.find(a => a.id === albumId);
+      if (album) {
+        album.isFavorite = !album.isFavorite;
+        renderAlbumsGrid();
+      }
+    }
+    window.toggleAlbumFavoriteDirect = toggleAlbumFavoriteDirect;
+
+    function renderAlbumsGrid() {
+      const container = document.getElementById('mainAlbumsGrid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const sortedAlbums = getSortedAlbums();
+
+      sortedAlbums.forEach(album => {
+        const count = PHOTOS_DATABASE.filter(p => !p.isDeleted && p.albumIds.includes(album.id)).length;
+        const isSelected = selectedAlbums.has(album.id);
+
+        const card = document.createElement('div');
+        card.className = `album-card-box ${isSelected ? 'selected' : ''}`;
+        card.dataset.albumId = album.id;
+        
+        const isFav = !!album.isFavorite;
+        const starClass = isFav ? 'star-badge-toggle favorite' : 'star-badge-toggle outline';
+        const starIcon = isFav ? '⭐' : '☆';
+        const starBadge = `<div class="${starClass}" title="${isFav ? 'Hủy Yêu Thích' : 'Đánh dấu Yêu Thích'}" onclick="toggleAlbumFavoriteDirect('${album.id}', event)">${starIcon}</div>`;
+
+        card.innerHTML = `
+          ${starBadge}
+          <div class="checkbox-indicator" style="display:${isAlbumSelectionMode && isSelected ? 'flex' : 'none'}">✓</div>
+          <div class="album-card-icon">${album.icon}</div>
+          <div class="album-card-title">${album.name}</div>
+          <div class="album-card-count">📷 ${count} ảnh</div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (isAlbumSelectionMode) {
+            toggleAlbumSelection(album.id, card);
+          } else {
+            openAlbumDetail(album.id);
+          }
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function openAlbumDetail(albumId) {
+      const album = ALBUMS_DATABASE.find(a => a.id === albumId);
+      if (!album) return;
+
+      activeAlbumDetailId = albumId;
+      const titleEl = document.getElementById('albumDetailTitle');
+      if (titleEl) titleEl.textContent = `${album.icon} ${album.name}`;
+
+      const photosInAlbum = PHOTOS_DATABASE.filter(p => !p.isDeleted && p.albumIds.includes(albumId));
+      const container = document.getElementById('albumDetailPhotosGrid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (photosInAlbum.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding:30px 10px; color:var(--muted); font-size:13px;">
+            Chưa có ảnh nào trong Album này.<br>
+            <button class="btn-cute orange" style="margin-top:10px; padding:6px 14px; font-size:12px; border-radius:12px;" onclick="openAddPhotosToCurrentAlbumModal()">
+              + Chọn ảnh từ Thư viện ngay 📷
+            </button>
+          </div>
+        `;
+      } else {
+        photosInAlbum.forEach(photo => {
+          const item = document.createElement('div');
+          item.className = `album-item ${selectedPhotos.has(photo.id) ? 'selected' : ''}`;
+          item.dataset.photo = photo.id;
+          
+          const chipsHtml = photo.chips.map(chip => `<span class="preview-chip">${chip}</span>`).join('');
+          
+          item.innerHTML = `
+            <div>
+              <div class="checkbox-indicator">✓</div>
+              <div class="recent-note-img" style="height: 120px;">${photo.emoji}</div>
+              <h4 style="font-size: 13px; font-weight:700; margin-top:6px; color:var(--ink-coffee)">${photo.title}</h4>
+              <div class="album-chips">
+                ${chipsHtml}
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <span class="album-item-tag">🏷️ ${photo.vocabCount} từ</span>
+              <button class="mini-photo-trash-btn" style="position:static; width:24px; height:24px; font-size:11px;" title="Gỡ khỏi Album" onclick="event.stopPropagation(); removePhotoFromAlbum('${photo.id}', '${albumId}')">🗑️</button>
+            </div>
+          `;
+          item.addEventListener('click', () => togglePhotoSelection(photo.id, item));
+          container.appendChild(item);
+        });
+      }
+
+      switchStorageSubtab('album-detail');
+    }
+    window.openAlbumDetail = openAlbumDetail;
+
+    function removePhotoFromAlbum(photoId, albumId) {
+      const photo = PHOTOS_DATABASE.find(p => p.id === photoId);
+      if (photo) {
+        photo.albumIds = photo.albumIds.filter(id => id !== albumId);
+        openAlbumDetail(albumId);
+      }
+    }
+    window.removePhotoFromAlbum = removePhotoFromAlbum;
+
+    function deleteSelectedAlbums() {
+      if (selectedAlbums.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 Album để xóa nhé! 🗑️");
+        return;
+      }
+
+      if (!confirm(`Bạn có chắc chắn muốn xóa ${selectedAlbums.size} Album đã chọn? Các ảnh bên trong Album vẫn được giữ lại trong Thư viện ảnh!`)) {
+        return;
+      }
+
+      selectedAlbums.forEach(albumId => {
+        const idx = ALBUMS_DATABASE.findIndex(a => a.id === albumId);
+        if (idx !== -1) {
+          ALBUMS_DATABASE.splice(idx, 1);
+        }
+      });
+
+      alert(`Đã xóa ${selectedAlbums.size} Album thành công! 🗑️`);
+      selectedAlbums.clear();
+      renderAlbumsGrid();
+      updateStorageDrawerUI();
+    }
+    window.deleteSelectedAlbums = deleteSelectedAlbums;
+
+    function toggleAlbumSelection(albumId, cardElement) {
+      if (selectedAlbums.has(albumId)) {
+        selectedAlbums.delete(albumId);
+        if (cardElement) cardElement.classList.remove('selected');
+      } else {
+        selectedAlbums.add(albumId);
+        if (cardElement) cardElement.classList.add('selected');
+      }
+      renderAlbumsGrid();
+      updateStorageDrawerUI();
+    }
+
+    let photosSelectedForAlbumModal = new Set();
+
+    function openAddPhotosToCurrentAlbumModal() {
+      if (!activeAlbumDetailId) return;
+      const album = ALBUMS_DATABASE.find(a => a.id === activeAlbumDetailId);
+      if (!album) return;
+
+      photosSelectedForAlbumModal.clear();
+      const container = document.getElementById('modalPhotosToPickContainer');
+      const subText = document.getElementById('modalAddPhotosSubText');
+
+      if (subText) subText.textContent = `Chọn các ảnh từ Thư viện để thêm vào "${album.name}":`;
+
+      const availablePhotos = PHOTOS_DATABASE.filter(p => !p.isDeleted && !p.albumIds.includes(activeAlbumDetailId));
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (availablePhotos.length === 0) {
+        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:20px; font-size:12px; color:var(--muted);">Tất cả ảnh trong Thư viện đã nằm trong Album này rồi! 🌟</div>`;
+      } else {
+        availablePhotos.forEach(photo => {
+          const item = document.createElement('div');
+          item.className = 'modal-photo-pick-item';
+          item.style.cssText = 'border:2px solid var(--line); border-radius:12px; padding:8px; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; position:relative; background:var(--surface); transition:all 0.15s ease;';
+          
+          item.innerHTML = `
+            <div class="pick-checkbox" style="position:absolute; top:4px; right:4px; width:18px; height:18px; border-radius:50%; border:1.5px solid var(--ink-coffee); background:white; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; color:white;">✓</div>
+            <span style="font-size:28px;">${photo.emoji}</span>
+            <span style="font-size:11.5px; font-weight:700; color:var(--ink-coffee); text-align:center; line-height:1.2;">${photo.title}</span>
+          `;
+
+          item.addEventListener('click', () => {
+            if (photosSelectedForAlbumModal.has(photo.id)) {
+              photosSelectedForAlbumModal.delete(photo.id);
+              item.style.borderColor = 'var(--line)';
+              item.style.background = 'var(--surface)';
+              const chk = item.querySelector('.pick-checkbox');
+              if (chk) { chk.style.background = 'white'; chk.style.borderColor = 'var(--ink-coffee)'; }
+            } else {
+              photosSelectedForAlbumModal.add(photo.id);
+              item.style.borderColor = 'var(--duo-orange)';
+              item.style.background = 'var(--creamy-yuzu)';
+              const chk = item.querySelector('.pick-checkbox');
+              if (chk) { chk.style.background = 'var(--duo-orange)'; chk.style.borderColor = 'var(--duo-orange)'; }
+            }
+          });
+
+          container.appendChild(item);
+        });
+      }
+
+      const modal = document.getElementById('modalAddPhotosToAlbum');
+      if (modal) modal.classList.add('open');
+    }
+    window.openAddPhotosToCurrentAlbumModal = openAddPhotosToCurrentAlbumModal;
+
+    function handleConfirmAddPhotosToAlbum() {
+      if (photosSelectedForAlbumModal.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 ảnh để thêm vào Album nhé! 📷");
+        return;
+      }
+
+      const album = ALBUMS_DATABASE.find(a => a.id === activeAlbumDetailId);
+      let count = 0;
+
+      photosSelectedForAlbumModal.forEach(photoId => {
+        const photo = PHOTOS_DATABASE.find(p => p.id === photoId);
+        if (photo && !photo.albumIds.includes(activeAlbumDetailId)) {
+          photo.albumIds.push(activeAlbumDetailId);
+          count++;
+        }
+      });
+
+      closeModal('modalAddPhotosToAlbum');
+      alert(`Đã thêm ${count} ảnh vào album "${album ? album.name : ''}" thành công! 🍊🎉`);
+      openAlbumDetail(activeAlbumDetailId);
+      renderAlbumsGrid();
+    }
+    window.handleConfirmAddPhotosToAlbum = handleConfirmAddPhotosToAlbum;
+
+    function renderTrashGrid() {
+      const container = document.getElementById('trashPhotosGrid');
+      const trashCountTitle = document.getElementById('trashPhotoCountTitle');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const photosToDisplay = getFilteredPhotos(true);
+      if (trashCountTitle) {
+        trashCountTitle.textContent = `Ảnh đã xóa (${photosToDisplay.length})`;
+      }
+
+      if (photosToDisplay.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:30px 10px; color:var(--muted); font-size:13px;">Chưa có ảnh nào trong Thùng rác 🧹</div>`;
+        return;
+      }
+
+      photosToDisplay.forEach(photo => {
+        const item = document.createElement('div');
+        item.className = `album-item ${selectedPhotos.has(photo.id) ? 'selected' : ''}`;
+        item.dataset.photo = photo.id;
+        
+        const chipsHtml = photo.chips.map(chip => `<span class="preview-chip">${chip}</span>`).join('');
+        
+        item.innerHTML = `
+          <div>
+            <div class="checkbox-indicator">✓</div>
+            <div class="recent-note-img" style="height: 120px;">${photo.emoji}</div>
+            <h4 style="font-size: 13px; font-weight:700; margin-top:6px; color:var(--ink-coffee)">${photo.title}</h4>
+            <div class="album-chips">
+              ${chipsHtml}
+            </div>
+          </div>
+          <div class="album-item-tag" style="background:#FFE6E6; color:var(--duo-red); border-color:#FFC2C2;">🗑️ Đã xóa</div>
+        `;
+
+        item.addEventListener('click', () => togglePhotoSelection(photo.id, item));
+        container.appendChild(item);
+      });
+    }
+    window.renderTrashGrid = renderTrashGrid;
+
+    function moveSelectedPhotosToTrash() {
+      if (selectedPhotos.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 ảnh để xóa nhé! 🗑️");
+        return;
+      }
+
+      let count = 0;
+      selectedPhotos.forEach(photoId => {
+        const photo = PHOTOS_DATABASE.find(p => p.id === photoId);
+        if (photo) {
+          photo.isDeleted = true;
+          count++;
+        }
+      });
+
+      alert(`Đã chuyển ${count} ảnh vào "Ảnh đã xóa" 🗑️`);
+      clearSelections();
+      renderPhotosGrid();
+    }
+    window.moveSelectedPhotosToTrash = moveSelectedPhotosToTrash;
+
+    function restoreSelectedPhotosFromTrash() {
+      if (selectedPhotos.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 ảnh để khôi phục nhé! ♻️");
+        return;
+      }
+
+      let count = 0;
+      selectedPhotos.forEach(photoId => {
+        const photo = PHOTOS_DATABASE.find(p => p.id === photoId);
+        if (photo) {
+          photo.isDeleted = false;
+          count++;
+        }
+      });
+
+      alert(`Đã khôi phục ${count} ảnh về tab "Ảnh" thành công! ♻️✨`);
+      clearSelections();
+      renderTrashGrid();
+    }
+    window.restoreSelectedPhotosFromTrash = restoreSelectedPhotosFromTrash;
+
+    function permanentlyDeleteSelectedPhotos() {
+      if (selectedPhotos.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 ảnh để xóa vĩnh viễn nhé! 🔥");
+        return;
+      }
+
+      if (!confirm(`Bạn có chắc chắn muốn xóa vĩnh viễn ${selectedPhotos.size} ảnh này? Thao tác này không thể hoàn tác! ⚠️`)) {
+        return;
+      }
+
+      selectedPhotos.forEach(photoId => {
+        const idx = PHOTOS_DATABASE.findIndex(p => p.id === photoId);
+        if (idx !== -1) {
+          PHOTOS_DATABASE.splice(idx, 1);
+        }
+      });
+
+      alert(`Đã xóa vĩnh viễn ${selectedPhotos.size} ảnh khỏi hệ thống thành công! 🔥`);
+      clearSelections();
+      renderTrashGrid();
+    }
+    window.permanentlyDeleteSelectedPhotos = permanentlyDeleteSelectedPhotos;
+
+    function switchStorageSubtab(tab) {
+      currentStorageSubtab = tab;
+      const btnPhotos = document.getElementById('btnStorageTabPhotos');
+      const btnAlbums = document.getElementById('btnStorageTabAlbums');
+      const btnTrash = document.getElementById('btnStorageTabTrash');
+      const viewPhotos = document.getElementById('storageSubviewPhotos');
+      const viewAlbums = document.getElementById('storageSubviewAlbums');
+      const viewDetail = document.getElementById('storageSubviewAlbumDetail');
+      const viewTrash = document.getElementById('storageSubviewTrash');
+
+      if (tab === 'photos') {
+        isAlbumSelectionMode = false;
+        if (btnPhotos) btnPhotos.classList.add('active');
+        if (btnAlbums) btnAlbums.classList.remove('active');
+        if (btnTrash) btnTrash.classList.remove('active');
+        if (viewPhotos) viewPhotos.style.display = 'block';
+        if (viewAlbums) viewAlbums.style.display = 'none';
+        if (viewDetail) viewDetail.style.display = 'none';
+        if (viewTrash) viewTrash.style.display = 'none';
+        selectedPhotos.clear();
+        selectedAlbums.clear();
+        renderPhotosGrid();
+        updateStorageDrawerUI();
+      } else if (tab === 'albums') {
+        isAlbumSelectionMode = false;
+        if (btnPhotos) btnPhotos.classList.remove('active');
+        if (btnAlbums) btnAlbums.classList.add('active');
+        if (btnTrash) btnTrash.classList.remove('active');
+        if (viewPhotos) viewPhotos.style.display = 'none';
+        if (viewAlbums) viewAlbums.style.display = 'block';
+        if (viewDetail) viewDetail.style.display = 'none';
+        if (viewTrash) viewTrash.style.display = 'none';
+        selectedPhotos.clear();
+        selectedAlbums.clear();
+        renderAlbumsGrid();
+        updateStorageDrawerUI();
+      } else if (tab === 'trash') {
+        isAlbumSelectionMode = false;
+        if (btnPhotos) btnPhotos.classList.remove('active');
+        if (btnAlbums) btnAlbums.classList.remove('active');
+        if (btnTrash) btnTrash.classList.add('active');
+        if (viewPhotos) viewPhotos.style.display = 'none';
+        if (viewAlbums) viewAlbums.style.display = 'none';
+        if (viewDetail) viewDetail.style.display = 'none';
+        if (viewTrash) viewTrash.style.display = 'block';
+        selectedPhotos.clear();
+        selectedAlbums.clear();
+        renderTrashGrid();
+        updateStorageDrawerUI();
+      } else if (tab === 'album-detail') {
+        isAlbumSelectionMode = false;
+        if (btnPhotos) btnPhotos.classList.remove('active');
+        if (btnAlbums) btnAlbums.classList.add('active');
+        if (btnTrash) btnTrash.classList.remove('active');
+        if (viewPhotos) viewPhotos.style.display = 'none';
+        if (viewAlbums) viewAlbums.style.display = 'none';
+        if (viewDetail) viewDetail.style.display = 'block';
+        if (viewTrash) viewTrash.style.display = 'none';
+        selectedPhotos.clear();
+        selectedAlbums.clear();
+        updateStorageDrawerUI();
+      }
+    }
+    window.switchStorageSubtab = switchStorageSubtab;
+
+    function updateStorageDrawerUI() {
+      const drawer = document.getElementById('selectionDrawer');
+      const btnBatchExtract = document.getElementById('btnBatchExtract');
+      const btnAddToAlbum = document.getElementById('btnAddToAlbum');
+      const btnDeletePhotos = document.getElementById('btnDeletePhotos');
+      const btnDeleteAlbums = document.getElementById('btnDeleteAlbums');
+      const btnRestorePhotos = document.getElementById('btnRestorePhotos');
+      const btnPermanentlyDelete = document.getElementById('btnPermanentlyDelete');
+      const btnToggle = document.getElementById('btnToggleBatch');
+
+      if (currentStorageSubtab === 'photos' || currentStorageSubtab === 'album-detail') {
+        if (btnAddToAlbum) btnAddToAlbum.style.display = 'inline-flex';
+        if (btnDeletePhotos) btnDeletePhotos.style.display = 'inline-flex';
+        if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'none';
+        if (btnRestorePhotos) btnRestorePhotos.style.display = 'none';
+        if (btnPermanentlyDelete) btnPermanentlyDelete.style.display = 'none';
+
+        if (btnBatchExtract) {
+          btnBatchExtract.style.display = 'inline-flex';
+          btnBatchExtract.innerHTML = `📖 Xem từ vựng (<span id="selectedCountText">${selectedPhotos.size}</span>)`;
+        }
+        if (selectedPhotos.size > 0) {
+          if (drawer) drawer.classList.add('open');
+          if (btnToggle) btnToggle.textContent = selectedPhotos.size === getFilteredPhotos().length ? "Bỏ chọn" : "Chọn tất cả";
+        } else {
+          if (drawer) drawer.classList.remove('open');
+          if (btnToggle) btnToggle.textContent = "Chọn tất cả";
+        }
+      } else if (currentStorageSubtab === 'trash') {
+        if (btnAddToAlbum) btnAddToAlbum.style.display = 'none';
+        if (btnDeletePhotos) btnDeletePhotos.style.display = 'none';
+        if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'none';
+        if (btnBatchExtract) btnBatchExtract.style.display = 'none';
+        if (btnRestorePhotos) btnRestorePhotos.style.display = 'inline-flex';
+        if (btnPermanentlyDelete) btnPermanentlyDelete.style.display = 'inline-flex';
+
+        if (selectedPhotos.size > 0) {
+          if (drawer) drawer.classList.add('open');
+          if (btnToggle) btnToggle.textContent = selectedPhotos.size === getFilteredPhotos(true).length ? "Bỏ chọn" : "Chọn tất cả";
+        } else {
+          if (drawer) drawer.classList.remove('open');
+          if (btnToggle) btnToggle.textContent = "Chọn tất cả";
+        }
+      } else if (currentStorageSubtab === 'albums') {
+        if (btnAddToAlbum) btnAddToAlbum.style.display = 'none';
+        if (btnDeletePhotos) btnDeletePhotos.style.display = 'none';
+        if (btnRestorePhotos) btnRestorePhotos.style.display = 'none';
+        if (btnPermanentlyDelete) btnPermanentlyDelete.style.display = 'none';
+        if (btnBatchExtract) {
+          btnBatchExtract.style.display = 'inline-flex';
+          btnBatchExtract.innerHTML = `📖 Xem từ vựng (${selectedAlbums.size} Album)`;
+        }
+        
+        if (isAlbumSelectionMode) {
+          if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'inline-flex';
+          if (btnToggle) btnToggle.textContent = selectedAlbums.size > 0 ? "Hủy chọn Album" : "Bỏ chọn Album";
+          if (selectedAlbums.size > 0) {
+            if (drawer) drawer.classList.add('open');
+          } else {
+            if (drawer) drawer.classList.remove('open');
+          }
+        } else {
+          if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'none';
+          if (btnToggle) btnToggle.textContent = "Chọn Album";
+          if (drawer) drawer.classList.remove('open');
+        }
+      } else {
+        if (drawer) drawer.classList.remove('open');
+      }
+    }
+
+    function togglePhotoSelection(photoId, element) {
+      if (selectedPhotos.has(photoId)) {
+        selectedPhotos.delete(photoId);
+        element.classList.remove('selected');
+      } else {
+        selectedPhotos.add(photoId);
+        element.classList.add('selected');
+      }
+      updateStorageDrawerUI();
+    }
+
     function clearSelections() {
       selectedPhotos.clear();
-      albumItems.forEach(item => item.classList.remove('selected'));
-      selectedCountText.textContent = 0;
-      selectionDrawer.classList.remove('open');
-      btnToggleBatch.textContent = "Chọn tất cả";
+      selectedAlbums.clear();
+      document.querySelectorAll('#mainPhotosGrid .album-item, #trashPhotosGrid .album-item').forEach(item => item.classList.remove('selected'));
+      document.querySelectorAll('#mainAlbumsGrid .album-card-box').forEach(card => card.classList.remove('selected'));
+      updateStorageDrawerUI();
     }
 
     function selectAllSelections() {
-      albumItems.forEach(item => {
-        selectedPhotos.add(item.dataset.photo);
-        item.classList.add('selected');
-      });
-      selectedCountText.textContent = selectedPhotos.size;
-      selectionDrawer.classList.add('open');
-      btnToggleBatch.textContent = "Bỏ chọn";
+      if (currentStorageSubtab === 'photos' || currentStorageSubtab === 'album-detail') {
+        getFilteredPhotos().forEach(photo => selectedPhotos.add(photo.id));
+        document.querySelectorAll('#mainPhotosGrid .album-item, #albumDetailPhotosGrid .album-item').forEach(item => item.classList.add('selected'));
+      } else if (currentStorageSubtab === 'trash') {
+        getFilteredPhotos(true).forEach(photo => selectedPhotos.add(photo.id));
+        document.querySelectorAll('#trashPhotosGrid .album-item').forEach(item => item.classList.add('selected'));
+      } else if (currentStorageSubtab === 'albums') {
+        ALBUMS_DATABASE.forEach(album => selectedAlbums.add(album.id));
+        document.querySelectorAll('#mainAlbumsGrid .album-card-box').forEach(card => card.classList.add('selected'));
+      }
+      updateStorageDrawerUI();
     }
 
-    btnToggleBatch.addEventListener('click', () => {
-      if (selectedPhotos.size > 0) {
-        clearSelections();
-      } else {
-        selectAllSelections();
-      }
-    });
-
-    albumItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const photoId = item.dataset.photo;
-        if (selectedPhotos.has(photoId)) {
-          selectedPhotos.delete(photoId);
-          item.classList.remove('selected');
-        } else {
-          selectedPhotos.add(photoId);
-          item.classList.add('selected');
-        }
-
-        selectedCountText.textContent = selectedPhotos.size;
-        
-        if (selectedPhotos.size > 0) {
-          selectionDrawer.classList.add('open');
-          btnToggleBatch.textContent = "Bỏ chọn";
-        } else {
-          selectionDrawer.classList.remove('open');
-          btnToggleBatch.textContent = "Chọn tất cả";
+    if (btnToggleBatch) {
+      btnToggleBatch.addEventListener('click', () => {
+        if (currentStorageSubtab === 'photos' || currentStorageSubtab === 'album-detail' || currentStorageSubtab === 'trash') {
+          if (selectedPhotos.size > 0) {
+            clearSelections();
+          } else {
+            selectAllSelections();
+          }
+        } else if (currentStorageSubtab === 'albums') {
+          if (!isAlbumSelectionMode) {
+            isAlbumSelectionMode = true;
+            renderAlbumsGrid();
+            updateStorageDrawerUI();
+          } else {
+            isAlbumSelectionMode = false;
+            selectedAlbums.clear();
+            renderAlbumsGrid();
+            updateStorageDrawerUI();
+          }
         }
       });
-    });
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove('open');
+    }
+    window.closeModal = closeModal;
+
+    function openCreateAlbumModal() {
+      const modal = document.getElementById('modalCreateAlbum');
+      const input = document.getElementById('inputAlbumName');
+      if (input) input.value = '';
+      if (modal) modal.classList.add('open');
+    }
+    window.openCreateAlbumModal = openCreateAlbumModal;
+
+    function selectAlbumEmoji(btn) {
+      document.querySelectorAll('.emoji-opt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSelectedEmoji = btn.dataset.emoji || "📁";
+    }
+    window.selectAlbumEmoji = selectAlbumEmoji;
+
+    function handleConfirmCreateAlbum() {
+      const input = document.getElementById('inputAlbumName');
+      const name = input ? input.value.trim() : '';
+      if (!name) {
+        alert("Vui lòng nhập tên Album nhé! ✏️");
+        return;
+      }
+
+      const newAlbum = {
+        id: `album-${Date.now()}`,
+        name: name,
+        icon: currentSelectedEmoji || "📁"
+      };
+
+      ALBUMS_DATABASE.push(newAlbum);
+      closeModal('modalCreateAlbum');
+      
+      if (selectedPhotos.size > 0) {
+        selectedPhotos.forEach(photoId => {
+          const photo = PHOTOS_DATABASE.find(p => p.id === photoId);
+          if (photo && !photo.albumIds.includes(newAlbum.id)) {
+            photo.albumIds.push(newAlbum.id);
+          }
+        });
+        alert(`Đã tạo album "${newAlbum.name}" và thêm ${selectedPhotos.size} ảnh đã chọn vào album thành công! 🍊🎉`);
+        clearSelections();
+      } else {
+        alert(`Đã tạo album "${newAlbum.name}" thành công! 📁✨`);
+      }
+
+      switchStorageSubtab('albums');
+    }
+    window.handleConfirmCreateAlbum = handleConfirmCreateAlbum;
+
+    function openSelectAlbumModal() {
+      if (selectedPhotos.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 ảnh để thêm vào Album nhé! 📷");
+        return;
+      }
+
+      const modal = document.getElementById('modalSelectAlbum');
+      const container = document.getElementById('modalAlbumListContainer');
+      const subText = document.getElementById('modalSelectAlbumSub');
+
+      if (subText) subText.textContent = `Chọn album để lưu ${selectedPhotos.size} ảnh đã chọn:`;
+      if (container) {
+        container.innerHTML = '';
+        ALBUMS_DATABASE.forEach(album => {
+          const item = document.createElement('div');
+          item.className = 'modal-album-item';
+          item.innerHTML = `
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:18px;">${album.icon}</span>
+              <span style="font-weight:800; font-size:13px; color:var(--ink-coffee);">${album.name}</span>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--duo-orange);">+ Thêm</span>
+          `;
+          item.addEventListener('click', () => {
+            handleAssignPhotosToAlbum(album.id, album.name);
+          });
+          container.appendChild(item);
+        });
+      }
+
+      if (modal) modal.classList.add('open');
+    }
+    window.openSelectAlbumModal = openSelectAlbumModal;
+
+    function handleAssignPhotosToAlbum(albumId, albumName) {
+      let count = 0;
+      selectedPhotos.forEach(photoId => {
+        const photo = PHOTOS_DATABASE.find(p => p.id === photoId);
+        if (photo && !photo.albumIds.includes(albumId)) {
+          photo.albumIds.push(albumId);
+          count++;
+        }
+      });
+
+      closeModal('modalSelectAlbum');
+      clearSelections();
+      alert(`Đã thêm ${count} ảnh vào album "${albumName}" thành công! 🍊🎉`);
+      switchStorageSubtab('albums');
+      openAlbumDetail(albumId);
+    }
+    window.openSelectAlbumModal = openSelectAlbumModal;
 
     // --- SELECTED VOCAB COLLECTION CONTROLLER ---
     if (btnBatchExtract) {
       btnBatchExtract.addEventListener('click', (e) => {
-        if (selectedPhotos.size === 0) {
-          // Auto-select photos if none selected yet
-          albumItems.forEach(item => {
-            if (item.dataset.photo) selectedPhotos.add(item.dataset.photo);
+        currentSessionVocabList = [];
+
+        if (currentStorageSubtab === 'photos' || currentStorageSubtab === 'album-detail') {
+          if (selectedPhotos.size === 0) {
+            PHOTOS_DATABASE.forEach(item => selectedPhotos.add(item.id));
+          }
+          
+          selectedPhotos.forEach(photoId => {
+            const words = PHOTO_VOCAB_DB[photoId] || [];
+            words.forEach(w => {
+              if (!currentSessionVocabList.some(item => item.word === w.word)) {
+                currentSessionVocabList.push(w);
+              }
+            });
+          });
+        } else if (currentStorageSubtab === 'albums') {
+          if (selectedAlbums.size === 0) {
+            alert("Vui lòng tích chọn ít nhất 1 Album để xem từ vựng nhé! 📁");
+            return;
+          }
+
+          const photosInSelectedAlbums = PHOTOS_DATABASE.filter(photo => 
+            photo.albumIds.some(albumId => selectedAlbums.has(albumId))
+          );
+
+          photosInSelectedAlbums.forEach(photo => {
+            const words = PHOTO_VOCAB_DB[photo.id] || [];
+            words.forEach(w => {
+              if (!currentSessionVocabList.some(item => item.word === w.word)) {
+                currentSessionVocabList.push(w);
+              }
+            });
           });
         }
-        
-        // Aggregate vocabularies
-        currentSessionVocabList = [];
-        selectedPhotos.forEach(photoId => {
-          const words = PHOTO_VOCAB_DB[photoId] || [];
-          words.forEach(w => {
-            // Avoid duplicate words
-            if (!currentSessionVocabList.some(item => item.word === w.word)) {
-              currentSessionVocabList.push(w);
-            }
-          });
-        });
         
         if (currentSessionVocabList.length === 0) {
-          currentSessionVocabList = PHOTO_VOCAB_DB['p1'] || [];
+          currentSessionVocabList = PHOTO_VOCAB_DB['1'] || [];
         }
         
-        // Render collection
         renderSelectedVocabCollection();
-        
-        // Hide selection drawer and activate collection view
         if (selectionDrawer) selectionDrawer.classList.remove('open');
         window.activateView('selected-vocab');
       });
@@ -7030,5 +8178,123 @@
     })();
 
   </script>
+  <!-- Modal: Tạo Album Mới -->
+  <div class="custom-dialog-overlay" id="modalCreateAlbum">
+    <div class="custom-dialog-box" style="max-width:310px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div class="custom-dialog-title" style="margin:0;">📁 Tạo Album Mới</div>
+        <button onclick="closeModal('modalCreateAlbum')" style="background:none; border:none; font-size:18px; font-weight:800; cursor:pointer; color:var(--ink-coffee);">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+        <label style="font-size:12px; font-weight:800; color:var(--ink-coffee);">Tên Album:</label>
+        <input type="text" id="inputAlbumName" placeholder="Ví dụ: Từ vựng Du lịch..." style="padding:10px 12px; border:2px solid var(--ink-coffee); border-radius:14px; outline:none; font-family:var(--font-body); font-size:13px; background:var(--surface); color:var(--ink-coffee);">
+        
+        <label style="font-size:12px; font-weight:800; color:var(--ink-coffee);">Biểu tượng (Emoji):</label>
+        <div style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px;" id="emojiPickerList">
+          <button class="emoji-opt-btn active" data-emoji="📁" onclick="selectAlbumEmoji(this)">📁</button>
+          <button class="emoji-opt-btn" data-emoji="📚" onclick="selectAlbumEmoji(this)">📚</button>
+          <button class="emoji-opt-btn" data-emoji="☕" onclick="selectAlbumEmoji(this)">☕</button>
+          <button class="emoji-opt-btn" data-emoji="✈️" onclick="selectAlbumEmoji(this)">✈️</button>
+          <button class="emoji-opt-btn" data-emoji="🎒" onclick="selectAlbumEmoji(this)">🎒</button>
+          <button class="emoji-opt-btn" data-emoji="🍔" onclick="selectAlbumEmoji(this)">🍔</button>
+          <button class="emoji-opt-btn" data-emoji="🎨" onclick="selectAlbumEmoji(this)">🎨</button>
+          <button class="emoji-opt-btn" data-emoji="🐾" onclick="selectAlbumEmoji(this)">🐾</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-cute secondary" style="flex:1; padding:10px; border-radius:14px;" onclick="closeModal('modalCreateAlbum')">Hủy</button>
+        <button class="btn-cute primary" style="flex:1; padding:10px; border-radius:14px;" onclick="handleConfirmCreateAlbum()">Tạo ngay 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Chọn Album Để Thêm Ảnh -->
+  <div class="custom-dialog-overlay" id="modalSelectAlbum">
+    <div class="custom-dialog-box" style="max-width:310px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="custom-dialog-title" style="margin:0;">📁 Thêm Ảnh vào Album</div>
+        <button onclick="closeModal('modalSelectAlbum')" style="background:none; border:none; font-size:18px; font-weight:800; cursor:pointer; color:var(--ink-coffee);">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--body); margin-bottom:12px;" id="modalSelectAlbumSub">Chọn album để lưu các ảnh đã chọn:</p>
+      
+      <div id="modalAlbumListContainer" style="display:flex; flex-direction:column; gap:8px; max-height:200px; overflow-y:auto; margin-bottom:14px; padding-right:4px;">
+        <!-- Dynamically rendered list of albums -->
+      </div>
+      
+      <div style="display:flex; gap:8px;">
+        <button class="btn-cute secondary" style="flex:1; padding:10px; border-radius:14px;" onclick="closeModal('modalSelectAlbum')">Hủy</button>
+        <button class="btn-cute orange" style="flex:1; padding:10px; border-radius:14px; font-size:12px;" onclick="closeModal('modalSelectAlbum'); openCreateAlbumModal();">+ Album Mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Bộ Lọc Lịch Ngày Tháng -->
+  <div class="custom-dialog-overlay" id="modalDatePicker">
+    <div class="custom-dialog-box" style="max-width:340px; text-align:left; padding:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div class="custom-dialog-title" style="margin:0;">📅 Chọn Ngày Lọc Ảnh</div>
+        <button onclick="closeModal('modalDatePicker')" style="background:none; border:none; font-size:18px; font-weight:800; cursor:pointer; color:var(--ink-coffee);">✕</button>
+      </div>
+
+      <div class="date-picker-layout">
+        <!-- Quick choice sidebar -->
+        <div class="date-quick-choices">
+          <button class="quick-choice-btn active" data-preset="all" onclick="selectDatePreset('all')">Tất cả</button>
+          <button class="quick-choice-btn" data-preset="today" onclick="selectDatePreset('today')">Hôm nay</button>
+          <button class="quick-choice-btn" data-preset="yesterday" onclick="selectDatePreset('yesterday')">Hôm qua</button>
+          <button class="quick-choice-btn" data-preset="last7" onclick="selectDatePreset('last7')">7 ngày qua</button>
+          <button class="quick-choice-btn" data-preset="last30" onclick="selectDatePreset('last30')">1 tháng qua</button>
+        </div>
+
+        <!-- Custom Calendar grid -->
+        <div style="flex:1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <button onclick="changeCalendarMonth(-1)" style="background:none; border:none; font-weight:800; cursor:pointer; font-size:14px; color:var(--ink-coffee);">◀</button>
+            <span style="font-weight:800; font-size:13px; color:var(--ink-coffee);" id="calendarMonthLabel">Tháng 7, 2026</span>
+            <button onclick="changeCalendarMonth(1)" style="background:none; border:none; font-weight:800; cursor:pointer; font-size:14px; color:var(--ink-coffee);">▶</button>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="calendar-header-day">T2</div>
+            <div class="calendar-header-day">T3</div>
+            <div class="calendar-header-day">T4</div>
+            <div class="calendar-header-day">T5</div>
+            <div class="calendar-header-day">T6</div>
+            <div class="calendar-header-day">T7</div>
+            <div class="calendar-header-day">CN</div>
+          </div>
+          <div class="calendar-grid" id="calendarDaysGrid">
+            <!-- Dynamically rendered day buttons -->
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn-cute secondary" style="flex:1; padding:9px; border-radius:12px;" onclick="selectDatePreset('all'); closeModal('modalDatePicker');">Bỏ lọc</button>
+        <button class="btn-cute primary" style="flex:1; padding:9px; border-radius:12px;" onclick="applyCustomDateSelection()">Áp dụng 🎯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Thêm ảnh vào Album hiện tại -->
+  <div class="custom-dialog-overlay" id="modalAddPhotosToAlbum">
+    <div class="custom-dialog-box" style="max-width:340px; text-align:left; padding:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="custom-dialog-title" style="margin:0;">🖼️ Chọn Ảnh Thêm Vào Album</div>
+        <button onclick="closeModal('modalAddPhotosToAlbum')" style="background:none; border:none; font-size:18px; font-weight:800; cursor:pointer; color:var(--ink-coffee);">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--body); margin-bottom:12px;" id="modalAddPhotosSubText">Tích chọn các ảnh từ Thư viện để thêm vào Album này:</p>
+      
+      <div id="modalPhotosToPickContainer" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; max-height:260px; overflow-y:auto; margin-bottom:14px; padding-right:4px;">
+        <!-- Dynamically rendered list of photos available to add -->
+      </div>
+      
+      <div style="display:flex; gap:8px;">
+        <button class="btn-cute secondary" style="flex:1; padding:9px; border-radius:12px;" onclick="closeModal('modalAddPhotosToAlbum')">Hủy</button>
+        <button class="btn-cute primary" style="flex:1; padding:9px; border-radius:12px;" onclick="handleConfirmAddPhotosToAlbum()">Thêm vào Album ➕</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
