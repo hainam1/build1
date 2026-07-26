@@ -3301,7 +3301,7 @@
           <div style="display:flex; justify-content:center; width:100%; box-sizing:border-box; margin:2px 0;">
             <button class="btn-cute secondary"
               style="width:100%; max-width:240px; padding:7px 12px; font-size:11.5px; border-radius:12px; background:var(--creamy-yuzu); border:1.5px solid var(--ink-coffee); box-shadow:0 2.5px 0 var(--ink-coffee); color:var(--ink-coffee); font-family:var(--font-cute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
-              onclick="window.activateView('storage')">
+              onclick="window.openSelectPhotosForGameModal()">
               🖼️ Chọn ảnh từ Thư viện
             </button>
           </div>
@@ -3375,9 +3375,11 @@
           <!-- Notice Banner when selecting photos to add to a specific Album -->
           <div id="albumAddingNoticeBanner"
             style="display:none; background:#FFF3E0; border:2px solid var(--duo-orange); border-radius:14px; padding:10px 14px; margin-bottom:10px; align-items:center; justify-content:space-between; box-shadow:0 3px 0 var(--line);">
-            <div style="font-size:12px; font-weight:800; color:var(--ink-coffee); display:flex; align-items:center; gap:6px;">
+            <div
+              style="font-size:12px; font-weight:800; color:var(--ink-coffee); display:flex; align-items:center; gap:6px;">
               <span>📸</span>
-              <span id="albumAddingNoticeText"><strong>Đang chọn ảnh cho Album:</strong> Chọn 1 hoặc nhiều ảnh bên dưới rồi bấm nút <strong>"📁 Thêm vào Album"</strong>!</span>
+              <span id="albumAddingNoticeText"><strong>Đang chọn ảnh cho Album:</strong> Chọn 1 hoặc nhiều ảnh bên dưới
+                rồi bấm nút <strong>"📁 Thêm vào Album"</strong>!</span>
             </div>
             <button onclick="cancelAddPhotosToTargetAlbum()"
               style="background:none; border:none; color:var(--ink-coffee); font-size:16px; font-weight:800; cursor:pointer;">✕</button>
@@ -7494,6 +7496,31 @@
     window.removePhotoFromAlbum = removePhotoFromAlbum;
 
     var targetAlbumForAdding = null;
+    var isGamePhotoSelectionMode = false;
+
+    function openSelectPhotosForGameModal() {
+      isGamePhotoSelectionMode = true;
+      targetAlbumForAdding = null;
+      selectedPhotos.clear();
+
+      if (typeof closeModal === 'function') closeModal('modalPhotoFillGameplay');
+
+      if (typeof window.activateView === 'function') {
+        window.activateView('storage');
+      }
+      if (typeof switchStorageSubtab === 'function') {
+        switchStorageSubtab('photos');
+      }
+
+      setTimeout(() => {
+        const banner = document.getElementById('albumAddingNoticeBanner');
+        const text = document.getElementById('albumAddingNoticeText');
+        if (text) text.innerHTML = `<strong>Đang chọn ảnh cho Game Điền Từ Theo Ảnh:</strong> Chọn 1 hoặc nhiều ảnh bên dưới rồi bấm nút <strong>"🎮 Chơi game"</strong>!`;
+        if (banner) banner.style.display = 'flex';
+        updateStorageDrawerUI();
+      }, 100);
+    }
+    window.openSelectPhotosForGameModal = openSelectPhotosForGameModal;
 
     function openAddPhotosToCurrentAlbumModal() {
       if (!activeAlbumDetailId) return;
@@ -7501,6 +7528,7 @@
       if (!album) return;
 
       targetAlbumForAdding = activeAlbumDetailId;
+      isGamePhotoSelectionMode = false;
       selectedPhotos.clear();
 
       if (typeof switchStorageSubtab === 'function') switchStorageSubtab('photos');
@@ -7517,6 +7545,7 @@
 
     function cancelAddPhotosToTargetAlbum() {
       targetAlbumForAdding = null;
+      isGamePhotoSelectionMode = false;
       const banner = document.getElementById('albumAddingNoticeBanner');
       if (banner) banner.style.display = 'none';
       selectedPhotos.clear();
@@ -7524,6 +7553,35 @@
       renderPhotosGrid();
     }
     window.cancelAddPhotosToTargetAlbum = cancelAddPhotosToTargetAlbum;
+
+    function confirmStartGameWithSelectedPhotos() {
+      if (!isGamePhotoSelectionMode) return;
+      if (selectedPhotos.size === 0) {
+        alert("Vui lòng chọn ít nhất 1 ảnh để bắt đầu chơi game nhé! 📷");
+        return;
+      }
+
+      const selectedPhotoObjs = [];
+      selectedPhotos.forEach(id => {
+        const p = PHOTOS_DATABASE.find(item => item.id === id);
+        if (p) selectedPhotoObjs.push(p);
+      });
+
+      isGamePhotoSelectionMode = false;
+      selectedPhotos.clear();
+
+      const banner = document.getElementById('albumAddingNoticeBanner');
+      if (banner) banner.style.display = 'none';
+
+      updateStorageDrawerUI();
+
+      if (typeof launchPhotoFillGameWithCustomPhotos === 'function') {
+        launchPhotoFillGameWithCustomPhotos(selectedPhotoObjs);
+      } else {
+        alert(`Đã chọn ${selectedPhotoObjs.length} ảnh để bắt đầu chơi game! 🎮`);
+      }
+    }
+    window.confirmStartGameWithSelectedPhotos = confirmStartGameWithSelectedPhotos;
 
     function confirmAddPhotosToTargetAlbum() {
       if (!targetAlbumForAdding) return;
@@ -7788,26 +7846,45 @@
       const btnToggle = document.getElementById('btnToggleBatch');
 
       if (currentStorageSubtab === 'photos' || currentStorageSubtab === 'album-detail') {
-        if (btnAddToAlbum) {
-          btnAddToAlbum.style.display = 'inline-flex';
-          if (targetAlbumForAdding) {
+        if (targetAlbumForAdding) {
+          if (btnAddToAlbum) {
+            btnAddToAlbum.style.display = 'inline-flex';
             const album = ALBUMS_DATABASE.find(a => a.id === targetAlbumForAdding);
             const albumName = album ? album.name : '';
             btnAddToAlbum.innerHTML = `📁 Thêm vào Album "${albumName}" (${selectedPhotos.size})`;
             btnAddToAlbum.onclick = confirmAddPhotosToTargetAlbum;
-          } else {
+          }
+          if (btnBatchExtract) btnBatchExtract.style.display = 'none';
+          if (btnDeletePhotos) btnDeletePhotos.style.display = 'none';
+          if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'none';
+          if (btnRestorePhotos) btnRestorePhotos.style.display = 'none';
+          if (btnPermanentlyDelete) btnPermanentlyDelete.style.display = 'none';
+        } else if (isGamePhotoSelectionMode) {
+          if (btnAddToAlbum) {
+            btnAddToAlbum.style.display = 'inline-flex';
+            btnAddToAlbum.innerHTML = `🎮 Chơi game (${selectedPhotos.size})`;
+            btnAddToAlbum.onclick = confirmStartGameWithSelectedPhotos;
+          }
+          if (btnBatchExtract) btnBatchExtract.style.display = 'none';
+          if (btnDeletePhotos) btnDeletePhotos.style.display = 'none';
+          if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'none';
+          if (btnRestorePhotos) btnRestorePhotos.style.display = 'none';
+          if (btnPermanentlyDelete) btnPermanentlyDelete.style.display = 'none';
+        } else {
+          if (btnAddToAlbum) {
+            btnAddToAlbum.style.display = 'inline-flex';
             btnAddToAlbum.innerHTML = `📁 Thêm vào Album`;
             btnAddToAlbum.onclick = openSelectAlbumModal;
           }
-        }
-        if (btnDeletePhotos) btnDeletePhotos.style.display = 'inline-flex';
-        if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'none';
-        if (btnRestorePhotos) btnRestorePhotos.style.display = 'none';
-        if (btnPermanentlyDelete) btnPermanentlyDelete.style.display = 'none';
+          if (btnDeletePhotos) btnDeletePhotos.style.display = 'inline-flex';
+          if (btnDeleteAlbums) btnDeleteAlbums.style.display = 'none';
+          if (btnRestorePhotos) btnRestorePhotos.style.display = 'none';
+          if (btnPermanentlyDelete) btnPermanentlyDelete.style.display = 'none';
 
-        if (btnBatchExtract) {
-          btnBatchExtract.style.display = 'inline-flex';
-          btnBatchExtract.innerHTML = `📖 Xem từ vựng (<span id="selectedCountText">${selectedPhotos.size}</span>)`;
+          if (btnBatchExtract) {
+            btnBatchExtract.style.display = 'inline-flex';
+            btnBatchExtract.innerHTML = `📖 Xem từ vựng (<span id="selectedCountText">${selectedPhotos.size}</span>)`;
+          }
         }
         if (selectedPhotos.size > 0) {
           if (drawer) drawer.classList.add('open');
@@ -10142,6 +10219,32 @@
     }
     window.launchPhotoFillGame = launchPhotoFillGame;
     window.launchPhotoFillOverlayGame = launchPhotoFillOverlayGame;
+
+    function launchPhotoFillGameWithCustomPhotos(photoList) {
+      if (!photoList || photoList.length === 0) return;
+      const preparedList = photoList.map(p => {
+        const copy = { ...p };
+        if (!copy.words || copy.words.length === 0) {
+          copy.words = [copy.title || "VOCAB"];
+        }
+        return copy;
+      });
+      fillGameState = {
+        dayNum: "Tùy chọn",
+        photoList: preparedList,
+        currentPhotoIdx: 0,
+        targetWord: "",
+        meaning: "",
+        userEnteredLetters: [],
+        scrambledLetters: [],
+        lives: 3,
+        score: 0
+      };
+      const modal = document.getElementById('modalPhotoFillGameplay');
+      if (modal) modal.classList.add('open');
+      loadFillGamePhoto(0);
+    }
+    window.launchPhotoFillGameWithCustomPhotos = launchPhotoFillGameWithCustomPhotos;
 
     function loadFillGamePhoto(index) {
       if (index >= fillGameState.photoList.length) {
