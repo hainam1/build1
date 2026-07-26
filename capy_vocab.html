@@ -3067,7 +3067,7 @@
                 <div class="card-title" style="margin:0; font-size:14.5px; font-family:var(--font-cute);">Mục Nhiệm Vụ
                   Hàng Ngày</div>
                 <div style="font-size:10.5px; font-weight:700; color:var(--muted);" id="questsSummarySubtext">Đã hoàn
-                  thành 1/4 nhiệm vụ · Nhận đến +210 🍊 Yuzu</div>
+                  thành 1/6 nhiệm vụ · Nhận đến +630 🍊 Yuzu</div>
               </div>
             </div>
 
@@ -3077,17 +3077,17 @@
                 mới lúc 00:00 ⏳</span>
               <!-- Down/Up Arrow Dropdown Button -->
               <button id="btnToggleDailyQuests" title="Mở rộng / Thu gọn Nhiệm vụ"
-                style="width:30px; height:30px; border-radius:50%; background:var(--surface); border:2px solid var(--ink-coffee); box-shadow:0 2.5px 0 var(--ink-coffee); cursor:pointer; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; color:var(--ink-coffee); transition:transform 0.2s ease;">
-                ▼
+                style="width:30px; height:30px; border-radius:50%; background:var(--surface); border:2px solid var(--ink-coffee); box-shadow:0 2.5px 0 var(--ink-coffee); cursor:pointer; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; color:var(--ink-coffee); transition:transform 0.2s ease; transform:rotate(180deg);">
+                ▲
               </button>
             </div>
           </div>
 
-          <!-- Quest List Container (Hidden/Collapsed by default) -->
+          <!-- Quest List Container (Expanded by default) -->
           <div id="dailyQuestsBody"
-            style="display:none; flex-direction:column; gap:10px; margin-top:12px; border-top:2px dashed var(--line); padding-top:12px;">
+            style="display:flex; flex-direction:column; gap:10px; margin-top:12px; border-top:2px dashed var(--line); padding-top:12px;">
 
-            <!-- QUEST 4 (PINNED DEFAULT ON TOP): Kết bạn với 5 người bạn -->
+            <!-- QUEST 4 (PINNED ON TOP): Kết bạn với 5 người bạn -->
             <div class="quest-item-card pinned-quest"
               style="background:#FFF9F0; border:2px solid var(--duo-orange); border-bottom-width:4.5px; border-radius:16px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative; box-shadow:0 2px 8px rgba(255,150,0,0.12); margin-top:4px;">
               <!-- Pinned badge -->
@@ -3127,6 +3127,89 @@
                   style="padding:6px 12px; font-size:11.5px; border-radius:12px; background:var(--duo-orange); box-shadow:0 3px 0 var(--duo-orange-shadow);"
                   onclick="window.activateView('friends')">
                   Kết bạn ➕
+                </button>
+              </div>
+            </div>
+
+            <!-- PINNED QUEST 5: Thần Đố Đấu Trường (Chinh Phục Solo Arena) -->
+            <div class="quest-item-card pinned-quest"
+              style="background:#FFF9F0; border:2px solid var(--duo-orange); border-bottom-width:4.5px; border-radius:16px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative; box-shadow:0 2px 8px rgba(255,150,0,0.12); margin-top:4px;">
+              <!-- Pinned badge -->
+              <span
+                style="position:absolute; top:-9px; left:12px; background:var(--duo-orange); color:white; font-size:9.5px; font-weight:800; padding:1px 8px; border-radius:99px; font-family:var(--font-cute); border:1px solid var(--ink-coffee);">📌
+                GHIM ĐẦU TRANG</span>
+
+              <div style="display:flex; align-items:center; gap:10px; flex:1; margin-top:2px;">
+                <div
+                  style="width:42px; height:42px; border-radius:14px; background:#E1F5FE; border:2px solid var(--ink-coffee); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">
+                  ⚔️
+                </div>
+                <div style="flex:1;">
+                  <div style="font-family:var(--font-cute); font-size:13px; font-weight:800; color:var(--ink-coffee);">
+                    Thần Đố Đấu Trường (Chinh Phục Solo Arena)</div>
+                  <div style="font-size:11px; color:var(--body); font-weight:700; margin-top:1px;">Giành chiến thắng 3 trận trong Đấu Trường Solo (Trắc nghiệm / Điền từ qua ảnh)</div>
+
+                  <!-- Progress Bar -->
+                  <div style="display:flex; align-items:center; gap:8px; margin-top:5px;">
+                    <div
+                      style="flex:1; height:8px; background:var(--surface-aside); border:1.5px solid var(--ink-coffee); border-radius:99px; overflow:hidden;">
+                      <div style="width:33%; height:100%; background:var(--duo-blue); border-radius:99px;"></div>
+                    </div>
+                    <span
+                      style="font-size:10.5px; font-weight:800; color:var(--ink-coffee); font-family:var(--font-cute);">1/3 trận</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reward & Action -->
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
+                <span style="font-size:11.5px; font-weight:800; color:#E58700; font-family:var(--font-cute);">+120 🍊
+                  Yuzu</span>
+                <button class="btn-cute primary"
+                  style="padding:6px 12px; font-size:11.5px; border-radius:12px; background:var(--duo-blue); box-shadow:0 3px 0 var(--duo-blue-shadow);"
+                  onclick="window.activateView('solo-lobby')">
+                  Vào Đấu Trường ⚔️
+                </button>
+              </div>
+            </div>
+
+            <!-- PINNED QUEST 6: Bảo Vệ Ngọn Lửa 7 Ngày (Streak Master) -->
+            <div class="quest-item-card pinned-quest"
+              style="background:#FFF9F0; border:2px solid var(--duo-orange); border-bottom-width:4.5px; border-radius:16px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative; box-shadow:0 2px 8px rgba(255,150,0,0.12); margin-top:4px;">
+              <!-- Pinned badge -->
+              <span
+                style="position:absolute; top:-9px; left:12px; background:var(--duo-orange); color:white; font-size:9.5px; font-weight:800; padding:1px 8px; border-radius:99px; font-family:var(--font-cute); border:1px solid var(--ink-coffee);">📌
+                GHIM ĐẦU TRANG</span>
+
+              <div style="display:flex; align-items:center; gap:10px; flex:1; margin-top:2px;">
+                <div
+                  style="width:42px; height:42px; border-radius:14px; background:#FFE0B2; border:2px solid var(--ink-coffee); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">
+                  🔥
+                </div>
+                <div style="flex:1;">
+                  <div style="font-family:var(--font-cute); font-size:13px; font-weight:800; color:var(--ink-coffee);">
+                    Bảo Vệ Ngọn Lửa 7 Ngày (Streak Master)</div>
+                  <div style="font-size:11px; color:var(--body); font-weight:700; margin-top:1px;">Duy trì chuỗi điểm danh Streak liên tục trong 7 ngày</div>
+
+                  <!-- Progress Bar -->
+                  <div style="display:flex; align-items:center; gap:8px; margin-top:5px;">
+                    <div
+                      style="flex:1; height:8px; background:var(--surface-aside); border:1.5px solid var(--ink-coffee); border-radius:99px; overflow:hidden;">
+                      <div style="width:57%; height:100%; background:#FF4B4B; border-radius:99px;"></div>
+                    </div>
+                    <span
+                      style="font-size:10.5px; font-weight:800; color:var(--ink-coffee); font-family:var(--font-cute);">4/7 ngày</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reward & Action -->
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
+                <span style="font-size:11.5px; font-weight:800; color:#E58700; font-family:var(--font-cute);">+300 🍊 + 🛡️</span>
+                <button class="btn-cute primary"
+                  style="padding:6px 12px; font-size:11.5px; border-radius:12px; background:var(--duo-orange); box-shadow:0 3px 0 var(--duo-orange-shadow);"
+                  onclick="window.claimStreakBonus(event)">
+                  Duy Trì Streak 🔥
                 </button>
               </div>
             </div>
