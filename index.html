@@ -1116,7 +1116,7 @@
       border-color: var(--primary);
     }
 
-    /* --- IPHONE DEFAULT 4:3 CAMERA UI (ABOVE BOTTOM NAV BAR) --- */
+    /* --- CUTE HAND-DRAWN PENCIL SKETCH BROWN CAMERA UI --- */
     #cameraCaptureOverlay {
       position: absolute !important;
       top: 0 !important;
@@ -1125,7 +1125,7 @@
       bottom: 74px !important;
       height: auto !important;
       z-index: 2500 !important;
-      background: #000000 !important;
+      background: #1E1614 !important;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1142,7 +1142,7 @@
       height: 100% !important;
       max-width: 100% !important;
       max-height: 100% !important;
-      background: #000000 !important;
+      background: #1E1614 !important;
       border: none !important;
       border-radius: 0 !important;
       padding: 0 !important;
@@ -1156,11 +1156,11 @@
       box-sizing: border-box;
     }
 
-    /* iPhone Camera Top Bar */
+    /* Pencil Sketch Camera Top Bar */
     .camera-header {
       width: 100%;
       height: 48px;
-      background: #000000;
+      background: #1E1614;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1176,7 +1176,7 @@
       font-family: var(--font-cute);
       font-size: 15px;
       font-weight: 800;
-      color: #FFC800;
+      color: #D2A374;
     }
 
     .camera-top-tools {
@@ -1188,7 +1188,7 @@
     .camera-top-btn {
       background: none;
       border: none;
-      color: #FFFFFF;
+      color: #FFF9F0;
       font-size: 17px;
       cursor: pointer;
       padding: 4px;
@@ -1202,62 +1202,49 @@
       color: #FFC800;
     }
 
-    .camera-close-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.2);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s;
-    }
-
-    .camera-close-btn:active {
-      background: rgba(255, 75, 75, 0.8);
-    }
-
-    /* Clean Minimalist White 4:3 Viewfinder */
+    /* Cute Pencil Sketch Brown 4:3 Viewfinder Box */
     .viewfinder-43-box {
       width: calc(100% - 24px);
       aspect-ratio: 3 / 4;
       max-height: calc(100% - 135px);
-      background: #000000;
+      background: #0D0A09;
       position: relative;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2.5px solid #FFFFFF;
-      border-radius: 20px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      /* Playful organic hand-drawn brown pencil border */
+      border: 4px solid #5C3D2E;
+      border-radius: 26px 21px 25px 22px / 22px 25px 21px 26px;
+      box-shadow: 0 0 0 3px #D2A374, 0 0 0 6px #3A2E2B, 0 8px 24px rgba(0, 0, 0, 0.7);
       margin: 0 auto;
     }
 
-    /* Minimalist White Corner Target Marks */
+    /* Hand-Drawn Pencil Corner Target Marks (Cute Coffee Brown) */
     .viewfinder-corner {
       position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: rgba(255, 255, 255, 0.9);
+      width: 22px;
+      height: 22px;
+      border-color: #D2A374;
       border-style: solid;
       z-index: 7;
       pointer-events: none;
     }
 
-    .viewfinder-corner.tl { top: 8px; left: 8px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 6px; }
-    .viewfinder-corner.tr { top: 8px; right: 8px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 6px; }
-    .viewfinder-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 6px; }
-    .viewfinder-corner.br { bottom: 8px; right: 8px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 6px; }
+    .viewfinder-corner.tl { top: 8px; left: 8px; border-width: 3.5px 0 0 3.5px; border-top-left-radius: 8px; }
+    .viewfinder-corner.tr { top: 8px; right: 8px; border-width: 3.5px 3.5px 0 0; border-top-right-radius: 8px; }
+    .viewfinder-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 3.5px 3.5px; border-bottom-left-radius: 8px; }
+    .viewfinder-corner.br { bottom: 8px; right: 8px; border-width: 0 3.5px 3.5px 0; border-bottom-right-radius: 8px; }
 
-    /* Hide dashed inner frame for clean minimalist white border */
+    /* Cute Dashed Pencil Guide Inner Frame */
     .camera-43-outline-frame {
-      display: none;
+      display: block;
+      position: absolute;
+      inset: 8px;
+      border: 2.5px dashed rgba(210, 163, 116, 0.75);
+      border-radius: 18px 15px 20px 16px / 16px 20px 15px 18px;
+      pointer-events: none;
+      z-index: 5;
     }
 
     .viewfinder-video {
@@ -1270,7 +1257,7 @@
       display: none;
     }
 
-    /* Flash overlay effect when clicking shutter */
+    /* Flash Overlay */
     .camera-flash-overlay {
       position: absolute;
       inset: 0;
@@ -1285,7 +1272,7 @@
       opacity: 0.95;
     }
 
-    /* Cute Grid Overlay */
+    /* Cute Pencil Sketch 3x3 Grid Overlay */
     .camera-grid-overlay {
       position: absolute;
       inset: 0;
@@ -1294,32 +1281,11 @@
       grid-template-rows: 1fr 1fr 1fr;
       pointer-events: none;
       z-index: 4;
-      opacity: 0.35;
+      opacity: 0.45;
     }
 
     .camera-grid-cell {
-      border: 1px dashed rgba(255, 255, 255, 0.6);
-    }
-
-    /* Clean White Viewfinder Badge */
-    .camera-view-badge {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      color: #FFFFFF;
-      font-family: var(--font-cute);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      z-index: 6;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      border: 1.5px dashed rgba(210, 163, 116, 0.6);
     }
 
     .camera-timer-badge {
@@ -1348,16 +1314,16 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      color: #FFF;
+      color: #FFF9F0;
       text-align: center;
       padding: 16px;
       z-index: 2;
     }
 
-    /* iPhone Bottom Controls Area */
+    /* Pencil Sketch Shutter & Controls Bottom Area */
     .camera-iphone-bottom {
       width: 100%;
-      background: #000000;
+      background: #1E1614;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1367,6 +1333,16 @@
       z-index: 20;
     }
 
+    .camera-mode-selector {
+      font-family: var(--font-cute);
+      font-size: 12px;
+      font-weight: 800;
+      color: #D2A374;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
     .camera-shutter-row {
       width: 100%;
       display: flex;
@@ -1374,12 +1350,12 @@
       justify-content: space-around;
     }
 
-    /* iPhone Shutter Ring & Button */
+    /* Cute Pencil Sketch Shutter Button (Coffee Brown Outer Ring + Creamy Inner Circle) */
     .iphone-shutter-ring {
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      border: 4px solid #FFFFFF;
+      border: 4px solid #D2A374;
       padding: 3px;
       box-sizing: border-box;
       cursor: pointer;
@@ -1387,6 +1363,8 @@
       align-items: center;
       justify-content: center;
       transition: transform 0.1s ease;
+      box-shadow: 0 0 0 2px #3A2E2B, 0 4px 10px rgba(0, 0, 0, 0.4);
+      background: #3A2E2B;
     }
 
     .iphone-shutter-ring:active {
@@ -1397,7 +1375,8 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #FFFFFF;
+      background: #FFF9F0;
+      border: 2px solid #5C3D2E;
       transition: background 0.15s ease;
     }
 
@@ -1405,28 +1384,48 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.7);
-      background: #222;
+      border: 2.5px solid #D2A374;
+      background: #2A1F1D;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
     }
 
     .camera-flip-btn {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      color: #FFFFFF;
+      background: #3A2E2B;
+      color: #D2A374;
       font-size: 20px;
-      border: none;
+      border: 2.5px solid #D2A374;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .camera-flip-btn:active {
+      background: #5C3D2E;
+      color: #FFF9F0;
+    }
+
+    /* Preview Actions */
+    .camera-preview-actions {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .camera-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .camera-flip-btn:active {
