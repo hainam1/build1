@@ -1116,6 +1116,336 @@
       border-color: var(--primary);
     }
 
+    /* --- IPHONE DEFAULT 4:3 CAMERA UI (ABOVE BOTTOM NAV BAR) --- */
+    #cameraCaptureOverlay {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      bottom: 74px !important;
+      height: auto !important;
+      z-index: 2500 !important;
+      background: #000000 !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+    }
+
+    .camera-modal-card {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      background: #000000 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: none !important;
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    /* iPhone Camera Top Bar */
+    .camera-header {
+      width: 100%;
+      height: 48px;
+      background: #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+      z-index: 20;
+      box-sizing: border-box;
+    }
+
+    .camera-title-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-cute);
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFC800;
+    }
+
+    .camera-top-tools {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .camera-top-btn {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 17px;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s;
+    }
+
+    .camera-top-btn.active {
+      color: #FFC800;
+    }
+
+    .camera-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .camera-close-btn:active {
+      background: rgba(255, 75, 75, 0.8);
+    }
+
+    /* Clean Minimalist White 4:3 Viewfinder */
+    .viewfinder-43-box {
+      width: calc(100% - 24px);
+      aspect-ratio: 3 / 4;
+      max-height: calc(100% - 135px);
+      background: #000000;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      margin: 0 auto;
+    }
+
+    /* Minimalist White Corner Target Marks */
+    .viewfinder-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(255, 255, 255, 0.9);
+      border-style: solid;
+      z-index: 7;
+      pointer-events: none;
+    }
+
+    .viewfinder-corner.tl { top: 8px; left: 8px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 6px; }
+    .viewfinder-corner.tr { top: 8px; right: 8px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 6px; }
+    .viewfinder-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 6px; }
+    .viewfinder-corner.br { bottom: 8px; right: 8px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 6px; }
+
+    /* Hide dashed inner frame for clean minimalist white border */
+    .camera-43-outline-frame {
+      display: none;
+    }
+
+    .viewfinder-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .viewfinder-canvas {
+      display: none;
+    }
+
+    /* Flash overlay effect when clicking shutter */
+    .camera-flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.05s ease-out;
+    }
+
+    .camera-flash-overlay.flash-active {
+      opacity: 0.95;
+    }
+
+    /* Cute Grid Overlay */
+    .camera-grid-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.35;
+    }
+
+    .camera-grid-cell {
+      border: 1px dashed rgba(255, 255, 255, 0.6);
+    }
+
+    /* Clean White Viewfinder Badge */
+    .camera-view-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-family: var(--font-cute);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .camera-timer-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-cute);
+      font-size: 64px;
+      font-weight: 900;
+      color: #FFC800;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9), 0 0 4px #000;
+      z-index: 12;
+      animation: pulseScale 0.8s infinite alternate;
+    }
+
+    @keyframes pulseScale {
+      0% { transform: translate(-50%, -50%) scale(0.9); }
+      100% { transform: translate(-50%, -50%) scale(1.15); }
+    }
+
+    /* Fallback Mock Viewfinder UI when camera is denied or not present */
+    .mock-viewfinder-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #FFF;
+      text-align: center;
+      padding: 16px;
+      z-index: 2;
+    }
+
+    /* iPhone Bottom Controls Area */
+    .camera-iphone-bottom {
+      width: 100%;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 20px 10px;
+      box-sizing: border-box;
+      z-index: 20;
+    }
+
+    .camera-shutter-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    /* iPhone Shutter Ring & Button */
+    .iphone-shutter-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid #FFFFFF;
+      padding: 3px;
+      box-sizing: border-box;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+
+    .iphone-shutter-ring:active {
+      transform: scale(0.92);
+    }
+
+    .iphone-shutter-btn-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: background 0.15s ease;
+    }
+
+    .camera-gallery-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      background: #222;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .camera-flip-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .camera-flip-btn:active {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Preview Actions */
+    .camera-preview-actions {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .camera-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     /* --- TAB 4: WORKSHOP (VOCAB LIST & FLASHCARD) --- */
     .workshop-tabs {
       display: flex;
@@ -1485,8 +1815,8 @@
       justify-content: space-around;
       align-items: center;
       padding: 0 16px;
-      z-index: 10;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.01);
+      z-index: 3000;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
     }
 
     .nav-tab {
@@ -4201,6 +4531,95 @@
             <div class="tmpl-badge" data-tmpl="Studygram">Studygram 🎨</div>
             <div class="tmpl-badge" data-tmpl="Pastel Capy">Pastel Capy 🦫</div>
             <div class="tmpl-badge" data-tmpl="Dark Mode">Màn đêm 🌙</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- --- IPHONE DEFAULT 4:3 CAMERA CAPTURE MODAL --- -->
+    <div class="bottom-sheet-overlay" id="cameraCaptureOverlay" style="display:none;">
+      <div class="camera-modal-card">
+        <!-- iPhone Top Controls Bar -->
+        <div class="camera-header">
+          <div class="camera-title-badge">
+            <span>📷</span>
+            <span>4:3</span>
+          </div>
+          <div class="camera-top-tools">
+            <button class="camera-top-btn" id="btnToggleFlash" onclick="toggleCameraFlash()" title="Flash">
+              <span id="flashStatusText">⚡</span>
+            </button>
+            <button class="camera-top-btn" id="btnToggleTimer" onclick="toggleCameraTimer()" title="Hẹn giờ">
+              <span id="timerStatusText">⏱️</span>
+            </button>
+            <button class="camera-top-btn active" id="btnToggleGrid" onclick="toggleCameraGrid()" title="Lưới 3x3">
+              <span>📐</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4:3 iPhone Viewfinder Area (3:4 Vertical Aspect Ratio) -->
+        <div class="viewfinder-43-box" id="cameraViewfinderBox">
+          <!-- Real HTML5 Video Stream -->
+          <video id="capyCameraVideo" class="viewfinder-video" autoplay playsinline muted></video>
+          <!-- Captured Photo Preview Image -->
+          <img id="capyCameraPreviewImg" class="camera-preview-img" style="display:none;" alt="Captured preview" />
+          <!-- Hidden Processing Canvas -->
+          <canvas id="capyCameraCanvas" class="viewfinder-canvas"></canvas>
+
+          <!-- Flash Effect Overlay -->
+          <div class="camera-flash-overlay" id="cameraFlashOverlay"></div>
+
+          <!-- 3x3 Grid Overlay (Active by default) -->
+          <div class="camera-grid-overlay" id="cameraGridOverlay" style="display:grid;">
+            <div class="camera-grid-cell"></div><div class="camera-grid-cell"></div><div class="camera-grid-cell"></div>
+            <div class="camera-grid-cell"></div><div class="camera-grid-cell"></div><div class="camera-grid-cell"></div>
+            <div class="camera-grid-cell"></div><div class="camera-grid-cell"></div><div class="camera-grid-cell"></div>
+          </div>
+
+          <!-- 4:3 Outline Frame & Corner Target Markers -->
+          <div class="camera-43-outline-frame"></div>
+          <div class="viewfinder-corner tl"></div>
+          <div class="viewfinder-corner tr"></div>
+          <div class="viewfinder-corner bl"></div>
+          <div class="viewfinder-corner br"></div>
+
+          <!-- 3s Countdown Badge -->
+          <div class="camera-timer-badge" id="cameraTimerBadge" style="display:none;">3</div>
+
+          <!-- Fallback Mock Viewfinder -->
+          <div class="mock-viewfinder-content" id="mockCameraFallback" style="display:none;">
+            <div style="font-size:40px; animation: bounce 1.5s infinite;">🦫📷</div>
+            <div style="font-size:13px; font-weight:800; font-family:var(--font-cute); color:#FFC800;">Camera iPhone Capy (4:3)</div>
+            <div style="font-size:11px; opacity:0.85; color:#FFF;">Không tìm thấy webcam hoặc chưa cấp quyền.<br>Bấm nút chụp trắng bên dưới để lấy ảnh mẫu 4:3 nhé!</div>
+          </div>
+        </div>
+
+        <!-- iPhone Bottom Controls Bar -->
+        <div class="camera-iphone-bottom" id="cameraBottomArea">
+          <div class="camera-mode-selector">CHỤP ẢNH THÔ 4:3</div>
+
+          <!-- Shutter Mode Controls -->
+          <div class="camera-shutter-row" id="cameraCaptureControls">
+            <div class="camera-gallery-thumb" onclick="window.activateView('storage'); closeCameraModal();" title="Thư viện ảnh">
+              <span style="font-size:20px;">🖼️</span>
+            </div>
+            <div class="iphone-shutter-ring" onclick="triggerCameraCapture()" title="Chụp ảnh (4:3)">
+              <div class="iphone-shutter-btn-inner"></div>
+            </div>
+            <button class="camera-flip-btn" onclick="flipCameraStream()" title="Đổi camera">
+              🔄
+            </button>
+          </div>
+
+          <!-- Preview Action Controls (Retake / Use Photo) -->
+          <div class="camera-preview-actions" id="cameraPreviewControls" style="display:none;">
+            <button class="btn-cute secondary" onclick="retakeCameraPhoto()" style="flex:1; border-radius:14px; padding:11px; font-size:13px; background:#222; color:#FFF; border-color:#444;">
+              🔄 Chụp lại
+            </button>
+            <button class="btn-cute primary" onclick="confirmCameraPhoto()" style="flex:1.4; border-radius:14px; padding:11px; font-size:13px; background:linear-gradient(180deg, #58CC02 0%, #46A302 100%); color:#FFF; border-color:#222;">
+              🚀 Dùng ảnh này (Quét AI)
+            </button>
           </div>
         </div>
       </div>
@@ -6929,6 +7348,8 @@
     }
 
     function activateView(viewId) {
+      if (typeof closeCameraModal === 'function') closeCameraModal();
+
       const screenViews = document.querySelectorAll('.screen-view');
       const navTabs = document.querySelectorAll('.nav-tab');
 
@@ -8476,7 +8897,263 @@
       }, 50);
     }
 
-    if (optCamera) optCamera.addEventListener('click', handleMockUploadScan);
+    // --- IPHONE DEFAULT 4:3 CAMERA ENGINE MODULE ---
+    let cameraMediaStream = null;
+    let cameraFacingMode = 'user';
+    let isGridActive = true; // Default 3x3 Grid ON
+    let isFlashActive = false;
+    let isTimerActive = false;
+    let capturedPhotoDataUrl = null;
+    let cameraCountdownInterval = null;
+
+    async function openCameraModal() {
+      if (quotaScans <= 0) {
+        alert("Bạn đã hết lượt quét miễn phí hôm nay! Hãy nâng cấp PRO tại Cài đặt để quét không giới hạn.");
+        if (bottomSheetOverlay) bottomSheetOverlay.classList.remove('open');
+        window.activateView('settings');
+        return;
+      }
+
+      if (bottomSheetOverlay) bottomSheetOverlay.classList.remove('open');
+
+      const overlay = document.getElementById('cameraCaptureOverlay');
+      if (!overlay) return;
+
+      overlay.style.display = 'flex';
+      overlay.classList.add('open');
+
+      retakeCameraPhoto();
+      await startCameraStream();
+    }
+
+    async function startCameraStream() {
+      const videoEl = document.getElementById('capyCameraVideo');
+      const fallbackEl = document.getElementById('mockCameraFallback');
+      
+      if (cameraMediaStream) {
+        cameraMediaStream.getTracks().forEach(track => track.stop());
+        cameraMediaStream = null;
+      }
+
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("Camera API not supported");
+        }
+
+        const constraints = {
+          video: {
+            facingMode: cameraFacingMode,
+            aspectRatio: { ideal: 3 / 4 } // Standard iPhone 4:3 Portrait aspect ratio
+          },
+          audio: false
+        };
+
+        cameraMediaStream = await navigator.mediaDevices.getUserMedia(constraints);
+        if (videoEl) {
+          videoEl.srcObject = cameraMediaStream;
+          videoEl.style.display = 'block';
+        }
+        if (fallbackEl) fallbackEl.style.display = 'none';
+      } catch (err) {
+        console.warn("Camera stream fallback:", err);
+        if (videoEl) videoEl.style.display = 'none';
+        if (fallbackEl) fallbackEl.style.display = 'flex';
+      }
+    }
+
+    function closeCameraModal() {
+      const overlay = document.getElementById('cameraCaptureOverlay');
+      if (overlay) {
+        overlay.style.display = 'none';
+        overlay.classList.remove('open');
+      }
+
+      if (cameraCountdownInterval) {
+        clearInterval(cameraCountdownInterval);
+        cameraCountdownInterval = null;
+      }
+
+      const timerBadge = document.getElementById('cameraTimerBadge');
+      if (timerBadge) timerBadge.style.display = 'none';
+
+      if (cameraMediaStream) {
+        cameraMediaStream.getTracks().forEach(track => track.stop());
+        cameraMediaStream = null;
+      }
+    }
+
+    function toggleCameraGrid() {
+      isGridActive = !isGridActive;
+      const gridEl = document.getElementById('cameraGridOverlay');
+      const btnEl = document.getElementById('btnToggleGrid');
+      if (gridEl) gridEl.style.display = isGridActive ? 'grid' : 'none';
+      if (btnEl) btnEl.classList.toggle('active', isGridActive);
+    }
+
+    function toggleCameraFlash() {
+      isFlashActive = !isFlashActive;
+      const statusEl = document.getElementById('flashStatusText');
+      const btnEl = document.getElementById('btnToggleFlash');
+      if (statusEl) statusEl.textContent = isFlashActive ? '⚡ Flash Bật' : '⚡';
+      if (btnEl) btnEl.classList.toggle('active', isFlashActive);
+    }
+
+    function toggleCameraTimer() {
+      isTimerActive = !isTimerActive;
+      const statusEl = document.getElementById('timerStatusText');
+      const btnEl = document.getElementById('btnToggleTimer');
+      if (statusEl) statusEl.textContent = isTimerActive ? '⏱️ 3s' : '⏱️';
+      if (btnEl) btnEl.classList.toggle('active', isTimerActive);
+    }
+
+    async function flipCameraStream() {
+      cameraFacingMode = cameraFacingMode === 'user' ? 'environment' : 'user';
+      await startCameraStream();
+    }
+
+    function triggerCameraCapture() {
+      if (isTimerActive) {
+        let count = 3;
+        const timerBadge = document.getElementById('cameraTimerBadge');
+        if (timerBadge) {
+          timerBadge.textContent = count;
+          timerBadge.style.display = 'block';
+        }
+        cameraCountdownInterval = setInterval(() => {
+          count--;
+          if (count > 0) {
+            if (timerBadge) timerBadge.textContent = count;
+          } else {
+            clearInterval(cameraCountdownInterval);
+            cameraCountdownInterval = null;
+            if (timerBadge) timerBadge.style.display = 'none';
+            execCapturePhoto();
+          }
+        }, 1000);
+      } else {
+        execCapturePhoto();
+      }
+    }
+
+    function execCapturePhoto() {
+      const videoEl = document.getElementById('capyCameraVideo');
+      const canvasEl = document.getElementById('capyCameraCanvas');
+      const previewImg = document.getElementById('capyCameraPreviewImg');
+      const flashEl = document.getElementById('cameraFlashOverlay');
+      const fallbackEl = document.getElementById('mockCameraFallback');
+
+      if (flashEl) {
+        flashEl.classList.add('flash-active');
+        setTimeout(() => flashEl.classList.remove('flash-active'), 150);
+      }
+
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } catch (e) {}
+
+      // Standard iPhone default 4:3 ratio in portrait view is 3:4 (width 600 x height 800)
+      const targetWidth = 600;
+      const targetHeight = 800;
+      canvasEl.width = targetWidth;
+      canvasEl.height = targetHeight;
+      const ctx = canvasEl.getContext('2d');
+
+      if (ctx) {
+        if (videoEl && videoEl.style.display !== 'none' && videoEl.videoWidth) {
+          const vW = videoEl.videoWidth;
+          const vH = videoEl.videoHeight;
+          const targetRatio = targetWidth / targetHeight; // 0.75
+          let cropW = vW;
+          let cropH = vW / targetRatio;
+
+          if (cropH > vH) {
+            cropH = vH;
+            cropW = vH * targetRatio;
+          }
+
+          const startX = (vW - cropW) / 2;
+          const startY = (vH - cropH) / 2;
+
+          ctx.drawImage(videoEl, startX, startY, cropW, cropH, 0, 0, targetWidth, targetHeight);
+        } else {
+          const bgGrad = ctx.createLinearGradient(0, 0, targetWidth, targetHeight);
+          bgGrad.addColorStop(0, '#FFF5E4');
+          bgGrad.addColorStop(1, '#FFE3E1');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, targetWidth, targetHeight);
+
+          ctx.strokeStyle = '#3A2E2B';
+          ctx.lineWidth = 12;
+          ctx.strokeRect(20, 20, targetWidth - 40, targetHeight - 40);
+
+          ctx.font = '110px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🦫📸', targetWidth / 2, targetHeight / 2 - 30);
+
+          ctx.font = 'bold 34px Fredoka, sans-serif';
+          ctx.fillStyle = '#3A2E2B';
+          ctx.fillText('Ảnh Chụp Thô 4:3 Capy', targetWidth / 2, targetHeight / 2 + 70);
+
+          ctx.font = 'bold 22px Nunito, sans-serif';
+          ctx.fillStyle = '#FF9600';
+          ctx.fillText('✨ Ready for AI Vision Scan! ✨', targetWidth / 2, targetHeight / 2 + 120);
+        }
+        capturedPhotoDataUrl = canvasEl.toDataURL('image/jpeg', 0.92);
+      } else {
+        capturedPhotoDataUrl = '';
+      }
+
+      if (previewImg) {
+        previewImg.src = capturedPhotoDataUrl;
+        previewImg.style.display = 'block';
+      }
+      if (videoEl) videoEl.style.display = 'none';
+      if (fallbackEl) fallbackEl.style.display = 'none';
+
+      const captureControls = document.getElementById('cameraCaptureControls');
+      const previewControls = document.getElementById('cameraPreviewControls');
+      if (captureControls) captureControls.style.display = 'none';
+      if (previewControls) previewControls.style.display = 'flex';
+
+      const ratioBadge = document.getElementById('cameraRatioBadge');
+      if (ratioBadge) ratioBadge.innerHTML = '<span>✅</span> <span>Đã chụp (4:3 iPhone)</span>';
+    }
+
+    function retakeCameraPhoto() {
+      capturedPhotoDataUrl = null;
+      const previewImg = document.getElementById('capyCameraPreviewImg');
+      if (previewImg) previewImg.style.display = 'none';
+
+      const captureControls = document.getElementById('cameraCaptureControls');
+      const previewControls = document.getElementById('cameraPreviewControls');
+      if (captureControls) captureControls.style.display = 'flex';
+      if (previewControls) previewControls.style.display = 'none';
+
+      const gridEl = document.getElementById('cameraGridOverlay');
+      const btnGrid = document.getElementById('btnToggleGrid');
+      if (gridEl) gridEl.style.display = isGridActive ? 'grid' : 'none';
+      if (btnGrid) btnGrid.classList.toggle('active', isGridActive);
+
+      startCameraStream();
+    }
+
+    function confirmCameraPhoto() {
+      closeCameraModal();
+      handleMockUploadScan();
+    }
+
+    if (optCamera) optCamera.addEventListener('click', openCameraModal);
     if (optGallery) optGallery.addEventListener('click', handleMockUploadScan);
 
     // --- Chatbot Spec Sync (Hỏi Bé Capy 🦫) ---
